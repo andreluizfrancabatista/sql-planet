@@ -77,6 +77,16 @@ Artigo apresentado no SBGames 2019:
 
 No jogo, essas informações ficam no rodapé, na tela inicial e em Menu > Sobre o projeto.
 
+## Estatísticas de acesso (Umami)
+
+1. No Umami (https://stats.andrebatista.dev.br), crie um site "SQL Planet" com o domínio `andrebatista.dev.br`.
+2. Copie o Website ID para `websiteId` em `public/js/analytics-config.js`.
+3. Commit, push e, na VPS, `git pull && docker compose up -d --build`.
+
+Com `websiteId` vazio, nada é enviado. Só acessos vindos de `andrebatista.dev.br` são contados.
+Além das visitas, o jogo registra os eventos `jogo-iniciado`, `missao-concluida` (missão, número e capítulo),
+`jogo-concluido` (minutos e comandos), `jogo-recomecado` e `skin-trocada`. Nome do jogador e comandos SQL não são enviados.
+
 ## Rodar localmente
 
 ```bash

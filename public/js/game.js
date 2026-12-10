@@ -630,6 +630,25 @@
     });
   }
 
+  /** Na abertura, baixa só a skin necessária (a salva ou a primeira existente), sem carregar todas. */
+  function initialSkin() {
+    const list = Array.isArray(window.SQLPlanetSkins) ? window.SQLPlanetSkins : [];
+    const saved = savedSkin();
+    const order = list.slice().sort((x, y) => (x.file === saved ? -1 : 0) - (y.file === saved ? -1 : 0));
+    const tryNext = (i) => {
+      if (i >= order.length) return;
+      const url = SKIN_DIR + order[i].file;
+      const img = new Image();
+      img.onload = () => {
+        $('player-sprite').src = url;
+        $('start-skin-preview').src = url;
+      };
+      img.onerror = () => tryNext(i + 1);
+      img.src = url;
+    };
+    tryNext(0);
+  }
+
   function savedSkin() {
     try { return localStorage.getItem(SKIN_KEY); } catch (e) { return null; }
   }
@@ -688,7 +707,7 @@
     renderSchema();
     $('start-dialog').showModal();
     $('start-art').innerHTML = S.sceneSVG('queda');
-    loadSkins().then(applySkin);
+    initialSkin();
     try {
       state.SQL = await window.initSqlJs({ locateFile: (f) => 'vendor/sqljs/' + f });
     } catch (e) {
