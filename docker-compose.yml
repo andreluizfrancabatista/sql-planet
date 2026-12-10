@@ -1,0 +1,9 @@
+services:
+  sql-planet:
+    build: .
+    image: sql-planet:latest
+    container_name: sql-planet
+    restart: unless-stopped
+    # Só escuta localmente; o Nginx do host publica em https://andrebatista.dev.br/sql-planet/
+    ports:
+      - "127.0.0.1:8090:80"

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Planet</title>
+  <meta name="description" content="SQL Planet: um jogo para aprender SQL. Sua nave caiu num planeta distante e só comandos SQL podem levar você de volta para casa.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#sql-input">Ir para o terminal SQL</a>
+
+  <header class="topbar">
+    <div class="brand" aria-label="SQL Planet">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="11" fill="#5fd3c6"/>
+        <ellipse cx="20" cy="20" rx="19" ry="6" fill="none" stroke="#f2b84b" stroke-width="2.5" transform="rotate(-18 20 20)"/>
+      </svg>
+      <span class="brand-name">SQL Planet</span>
+    </div>
+
+    <div class="trajectory" aria-live="polite">
+      <div class="trajectory-label"><span id="chapter-label"></span><span id="mission-label" class="dim"></span></div>
+      <ol id="trajectory-dots" class="trajectory-dots" aria-hidden="true"></ol>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-sandbox" class="btn btn-ghost" type="button" aria-pressed="false">Modo livre</button>
+      <div class="menu">
+        <button id="btn-menu" class="btn btn-ghost" type="button" aria-haspopup="true" aria-expanded="false">Menu</button>
+        <div id="menu-panel" class="menu-panel" hidden>
+          <button type="button" data-action="reference">Caderno de bordo</button>
+          <button type="button" data-action="restart" class="danger">Reiniciar o jogo</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="sandbox-banner" class="sandbox-banner" hidden>
+    <span id="sandbox-text"></span>
+    <button id="btn-sandbox-exit" class="btn btn-small" type="button">Voltar ao jogo</button>
+  </div>
+
+  <main class="layout">
+    <section class="stage" aria-label="Cena">
+      <div class="scene" id="scene">
+        <div class="scene-bg" id="scene-bg"></div>
+        <img id="player-sprite" class="player-sprite" alt="Você, o astronauta"
+             src="assets/sprites/astronauta.png"
+             data-fallback="assets/sprites/astronauta-placeholder.svg">
+        <figure class="npc" id="npc" hidden>
+          <div class="npc-portrait" id="npc-portrait"></div>
+        </figure>
+      </div>
+
+      <div class="dialog" id="dialog">
+        <p class="speaker"><span id="speaker-name"></span> <span id="speaker-role" class="dim"></span></p>
+        <p class="story" id="story"></p>
+        <div class="task" id="task-box">
+          <h2 class="task-title">Sua tarefa</h2>
+          <p id="task"></p>
+        </div>
+        <details class="concept" id="concept-box" open>
+          <summary>Conceito novo</summary>
+          <div id="concept"></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="console" aria-label="Terminal SQL">
+      <div class="console-head">
+        <label for="sql-input" class="console-title">Terminal SQL</label>
+        <span class="dim kbd-help">Ctrl+Enter executa. Ctrl+↑ e Ctrl+↓ trazem comandos anteriores.</span>
+      </div>
+      <textarea id="sql-input" class="sql-input" spellcheck="false" autocomplete="off" autocapitalize="off"
+                rows="4" placeholder="Digite um comando SQL aqui..."></textarea>
+      <div class="console-actions">
+        <button id="btn-run" class="btn btn-primary" type="button">Executar</button>
+        <button id="btn-hint" class="btn" type="button">Dica</button>
+        <button id="btn-solution" class="btn" type="button">Ver solução</button>
+        <button id="btn-clear" class="btn btn-ghost" type="button">Limpar</button>
+        <button id="btn-continue" class="btn btn-go" type="button" hidden>Continuar</button>
+      </div>
+      <div id="hint-box" class="hint-box" hidden></div>
+      <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+      <div id="result" class="result"></div>
+    </section>
+
+    <aside class="sidebar" aria-label="Banco de dados">
+      <section class="schema">
+        <h2>Banco de dados</h2>
+        <p class="dim small">Clique numa tabela ou coluna para escrevê-la no terminal.</p>
+        <div id="schema"></div>
+      </section>
+      <section class="notebook">
+        <h2>Caderno de bordo</h2>
+        <ol id="notebook" class="notebook-list"></ol>
+        <p id="notebook-empty" class="dim small">Os conceitos que você aprender aparecem aqui.</p>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Tela inicial -->
+  <dialog id="start-dialog" class="modal start">
+    <div class="start-art" id="start-art" aria-hidden="true"></div>
+    <div class="start-body">
+      <h1 class="start-title">SQL Planet</h1>
+      <p class="start-tagline">Um jogo para aprender SQL</p>
+      <p id="start-intro"></p>
+      <div id="start-resume" hidden>
+        <p class="dim" id="start-resume-text"></p>
+        <div class="row">
+          <button id="btn-resume" class="btn btn-primary" type="button">Continuar de onde parei</button>
+          <button id="btn-new" class="btn btn-ghost" type="button">Começar do zero</button>
+        </div>
+      </div>
+      <form id="start-form" class="start-form" hidden>
+        <label for="player-name">Como você se chama?</label>
+        <input id="player-name" maxlength="20" autocomplete="nickname" placeholder="Seu nome (até 20 letras)">
+        <p class="dim small">Seu nome será cadastrado no banco do planeta durante o jogo.</p>
+        <p id="name-error" class="error small" hidden></p>
+        <button class="btn btn-primary" type="submit">Começar a missão</button>
+      </form>
+      <p id="loading" class="dim">Ligando os sistemas da nave...</p>
+    </div>
+  </dialog>
+
+  <!-- Confirmação de reinício -->
+  <dialog id="restart-dialog" class="modal small-modal">
+    <p>Tem certeza? Todo o progresso será apagado.</p>
+    <div class="row">
+      <button id="btn-restart-yes" class="btn btn-danger" type="button">Sim, reiniciar</button>
+      <button id="btn-restart-no" class="btn btn-ghost" type="button">Cancelar</button>
+    </div>
+  </dialog>
+
+  <!-- Caderno de bordo em tela cheia (celular) -->
+  <dialog id="reference-dialog" class="modal">
+    <h2>Caderno de bordo</h2>
+    <ol id="reference-list" class="notebook-list"></ol>
+    <div class="row"><button class="btn btn-ghost" type="button" data-close>Fechar</button></div>
+  </dialog>
+
+  <!-- Final -->
+  <dialog id="end-dialog" class="modal end">
+    <div class="end-art" id="end-art" aria-hidden="true"></div>
+    <div class="end-body">
+      <h2 id="end-title"></h2>
+      <p id="end-text"></p>
+      <dl class="end-stats">
+        <div><dt>Tempo de jogo</dt><dd id="end-time"></dd></div>
+        <div><dt>Comandos executados</dt><dd id="end-attempts"></dd></div>
+        <div><dt>Missões</dt><dd id="end-missions"></dd></div>
+      </dl>
+      <div class="row">
+        <button id="btn-play-again" class="btn btn-primary" type="button">Jogar de novo</button>
+        <button class="btn btn-ghost" type="button" data-close>Explorar no modo livre</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="vendor/sqljs/sql-wasm.js"></script>
+  <script src="js/content/pt-BR/seed.js"></script>
+  <script src="js/content/pt-BR/ui.js"></script>
+  <script src="js/content/pt-BR/missions.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

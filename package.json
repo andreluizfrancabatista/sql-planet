@@ -1,0 +1,14 @@
+{
+  "name": "sql-planet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SQL Planet - jogo educacional para aprender SQL (DQL e DML) no navegador",
+  "scripts": {
+    "test": "node tests/run-missions.js",
+    "dev": "npx --yes http-server public -p 8080 -c-1"
+  },
+  "devDependencies": {
+    "sql.js": "1.17.0"
+  },
+  "license": "MIT"
+}
