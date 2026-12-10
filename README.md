@@ -64,6 +64,19 @@ no navegador e não se perde ao recomeçar o jogo.
 
 Enquanto nenhuma skin existir, o jogo usa o placeholder `public/assets/sprites/astronauta-placeholder.svg`.
 
+## Sprites dos personagens
+
+Pasta: `public/assets/sprites/personagens/`. Arquivos: `aria.png`, `tobias.png`, `oskar.png`, `bip.png`, `nix.png`,
+`aurora.png`, `mira.png`. PNG transparente, corpo inteiro, pés na borda de baixo, olhando para a esquerda,
+cerca de 512 px de altura. Configuração (e opção de espelhar) em `personagens.js`, na mesma pasta.
+Personagem sem arquivo continua com o desenho simples gerado pelo código.
+
+## Modo de teste
+
+Acrescente `?missao=N` ao endereço para abrir direto na missão N, com o banco no estado em que estaria
+(as missões anteriores são resolvidas automaticamente). `?missao=42` abre a tela final.
+Nesse modo nada é salvo no navegador e nada é enviado ao Umami.
+
 ## Sobre o projeto
 
 O SQL Planet é resultado de um projeto de pesquisa realizado no Instituto Federal do Triângulo Mineiro (IFTM),

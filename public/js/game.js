@@ -41,6 +41,7 @@
   /* ---------- eventos ---------- */
 
   function emit(type, data) {
+    if (state.test) return; // modo de teste não gera estatísticas
     const detail = Object.assign({ locale: LOCALE, at: new Date().toISOString() }, data || {});
     try { window.dispatchEvent(new CustomEvent('sqlplanet', { detail: { type, data: detail } })); } catch (e) { /* ignora */ }
     try {
@@ -51,6 +52,7 @@
   /* ---------- persistência (localStorage pode falhar: modo privado etc.) ---------- */
 
   function save() {
+    if (state.test) return; // modo de teste não mexe no jogo salvo
     try {
       const data = {
         v: 1,
@@ -121,19 +123,54 @@
     }
   }
 
+  /* Sprites dos personagens: usa o PNG se existir; senão, o desenho em SVG. */
+  const CHAR_DIR = 'assets/sprites/personagens/';
+  const charSprites = window.SQLPlanetCharacterSprites || {};
+  const charStatus = {}; // key -> 'ok' | 'missing' | Promise
+
+  function loadCharSprite(key) {
+    const cfg = charSprites[key];
+    if (!cfg) return Promise.resolve(false);
+    if (charStatus[key] === 'ok') return Promise.resolve(true);
+    if (charStatus[key] === 'missing') return Promise.resolve(false);
+    if (charStatus[key]) return charStatus[key];
+    charStatus[key] = new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => { charStatus[key] = 'ok'; resolve(true); };
+      img.onerror = () => { charStatus[key] = 'missing'; resolve(false); };
+      img.src = CHAR_DIR + cfg.file;
+    });
+    return charStatus[key];
+  }
+
+  let speakerToken = 0;
   function setSpeaker(key) {
     const ch = C.characters[key] || C.characters.narrador;
     $('speaker-name').textContent = ch.name;
     $('speaker-role').textContent = ch.role ? `(${ch.role})` : '';
     const npc = $('npc');
-    if (ch.species) {
-      $('npc-portrait').innerHTML = S.portraitSVG(ch.name, ch.species);
-      npc.setAttribute('aria-label', ch.name);
-      npc.classList.toggle('npc-ia', ch.species === 'ia');
-      npc.hidden = false;
-    } else {
+    const box = $('npc-portrait');
+    if (!ch.species) {
       npc.hidden = true;
+      return;
     }
+    const token = ++speakerToken;
+    npc.setAttribute('aria-label', ch.name);
+    npc.classList.toggle('npc-ia', ch.species === 'ia');
+    loadCharSprite(key).then((ok) => {
+      if (token !== speakerToken) return; // outro personagem já assumiu a cena
+      const cfg = charSprites[key];
+      npc.classList.toggle('npc-sprite', ok);
+      if (ok) {
+        box.innerHTML = `<img src="${CHAR_DIR + cfg.file}" alt="" class="${cfg.espelhar ? 'flip' : ''}">`;
+      } else {
+        box.innerHTML = S.portraitSVG(ch.name, ch.species);
+      }
+      npc.hidden = false;
+    });
+    // pré-carrega o próximo personagem, para a troca ser instantânea
+    const next = C.missions[state.index + 1];
+    if (next) loadCharSprite(next.speaker);
   }
 
   /* ---------- trajetória (progresso) ---------- */
@@ -512,6 +549,7 @@
   }
 
   function restart() {
+    if (state.test) { location.href = location.pathname; return; }
     clearSave();
     if (state.sandboxDb) toggleSandbox(false);
     emit('restart', {});
@@ -605,6 +643,37 @@
 
     // guarda o tempo de jogo ao sair
     window.addEventListener('pagehide', () => { if (state.db) save(); });
+  }
+
+  /* ---------- modo de teste ---------- */
+
+  function startTestMode(n) {
+    const total = C.missions.length;
+    const target = Math.min(n, total + 1);
+    state.test = true;
+    state.playerName = 'Teste';
+    // aplica as soluções das missões anteriores para chegar ao estado correto do banco
+    for (let i = 0; i < Math.min(target - 1, total); i++) {
+      const m = E.fillMission(C.missions[i], vars());
+      const r = E.evaluate({ SQL: state.SQL, db: state.db, mission: m, sql: m.solution, ui: UI });
+      state.db = r.db;
+    }
+    $('start-dialog').close();
+    const banner = $('test-banner');
+    banner.textContent = `Modo de teste: ${target > total ? 'tela final' : 'missão ' + target}. Nada é salvo e nada é ` +
+      'enviado às estatísticas. Para jogar normalmente, abra o endereço sem ?missao=.';
+    banner.hidden = false;
+    if (target > total) {
+      state.index = total - 1;
+      state.completed = true;
+      state.finished = true;
+      renderMission();
+      showEnding();
+    } else {
+      state.index = target - 1;
+      state.completed = false;
+      renderMission();
+    }
   }
 
   /* ---------- skins do astronauta ---------- */
@@ -715,6 +784,14 @@
       return;
     }
     state.db = E.createDatabase(state.SQL, C.seed);
+
+    // Modo de teste: ?missao=N abre direto na missão N (N = total + 1 mostra o final)
+    const testN = parseInt(new URLSearchParams(location.search).get('missao'), 10);
+    if (testN >= 1) {
+      startTestMode(testN);
+      return;
+    }
+
     setScene('queda');
     setSpeaker('aria');
     renderTrajectory();
