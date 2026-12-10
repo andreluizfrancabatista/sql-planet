@@ -12,7 +12,7 @@
 window.SQLPlanetCharacterSprites = {
   aria:   { file: 'aria.png',   espelhar: false },  // computador de bordo (holograma flutuante)
   tobias: { file: 'tobias.png', espelhar: false },  // engenheiro
-  oskar:  { file: 'oskar.png',  espelhar: true },  // xerife
+  oskar:  { file: 'oskar.png',  espelhar: false },  // xerife
   bip:    { file: 'bip.png',    espelhar: false },  // robô comerciante Bip-42
   nix:    { file: 'nix.png',    espelhar: false },  // comerciante das Dunas de Prata
   aurora: { file: 'aurora.png', espelhar: false },  // governante do Vale Cristal
