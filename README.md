@@ -161,6 +161,12 @@ campus Ituiutaba**, com apoio financeiro por meio do **Edital 014/2018**.
   Educação do XVIII SBGames (Simpósio Brasileiro de Jogos e Entretenimento Digital), Rio de Janeiro, 2019.
   [Artigo (PDF)](https://www.sbgames.org/sbgames2019/files/papers/EducacaoShort/197137.pdf)
 
+**Certificado de Registro de Programa de Computador**
+
+- Processo Nº: BR512023001059-6
+- Título: SQL Planet - jogo web para ensino de Banco de Dados
+- Data de publicação: 01/12/2022
+
 ### Como citar
 
 **ABNT (NBR 6023):**
@@ -195,5 +201,3 @@ https://www.sbgames.org/sbgames2019/files/papers/EducacaoShort/197137.pdf.
 e editadas para o jogo. Os cenários são desenhos vetoriais feitos em código.
 O banco de dados do jogo usa o [sql.js](https://github.com/sql-js/sql.js) (SQLite para navegadores).
 Fontes: Chakra Petch, Atkinson Hyperlegible e JetBrains Mono (SIL Open Font License).</sub>
-
-Informações técnicas para quem quiser instalar ou modificar o jogo: [DESENVOLVIMENTO.md](DESENVOLVIMENTO.md).
