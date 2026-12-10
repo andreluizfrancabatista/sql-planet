@@ -163,9 +163,7 @@ campus Ituiutaba**, com apoio financeiro por meio do **Edital 014/2018**.
 
 **Certificado de Registro de Programa de Computador**
 
-- Processo Nº: BR512023001059-6
-- Título: SQL Planet - jogo web para ensino de Banco de Dados
-- Data de publicação: 01/12/2022
+- INPI (Instituto Nacional de Propriedade Intelectual). Processo Nº: BR512023001059-6. Título: SQL Planet - jogo web para ensino de Banco de Dados. Data de publicação: 01/12/2022.
 
 ### Como citar
 
