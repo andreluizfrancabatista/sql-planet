@@ -1,145 +1,171 @@
 # SQL Planet
 
-Jogo educacional para aprender SQL. O jogador é um astronauta cuja nave caiu no planeta Kalyx. Para voltar para casa, precisa
-cumprir 41 missões em 7 capítulos, escrevendo comandos SQL no banco de dados do planeta.
+Um jogo para aprender SQL jogando. A nave de um astronauta cai no planeta Kalyx e, para voltar para casa,
+ele precisa conversar com os habitantes, negociar, investigar e resgatar uma piloto. Ele faz tudo isso
+escrevendo comandos SQL no banco de dados do planeta.
 
-Foco: **DQL** (SELECT) e **DML** (INSERT, UPDATE, DELETE). DDL não faz parte do jogo: as tabelas já existem.
-Duração prevista: 1 a 2 horas.
+**Jogar:** https://andrebatista.dev.br/sql-planet/
 
-| Capítulo | Conceitos |
-|---|---|
-| 1. A queda | `SELECT *`, seleção de colunas, `DISTINCT`, `WHERE`, `AND` |
-| 2. Vale Cristal | `IS NULL`, `INSERT`, `UPDATE` |
-| 3. Negócios | `OR` com parênteses, `IN`, contas no `SET`, `LIKE`, `ORDER BY`, `LIMIT`, comparações |
-| 4. O relatório | `COUNT`, `SUM`, `AVG`, `MAX`, `MIN`, `GROUP BY`, `HAVING` |
-| 5. Peças e pilotos | `JOIN ... ON`, `JOIN` com `GROUP BY` |
-| 6. O resgate | `DELETE`, `UPDATE` de várias colunas |
-| 7. Decolagem | revisão |
+Funciona no navegador, sem instalação e sem cadastro. Basta passar o link para a turma.
 
-## Como funciona
+---
 
-- O banco de cada jogador é um **SQLite rodando no navegador** (sql.js / WebAssembly).
-  Cada aba tem seu próprio banco, então vários alunos jogam ao mesmo tempo sem interferir uns nos outros,
-  e o servidor só entrega arquivos estáticos.
-- O progresso fica salvo no `localStorage` do navegador (o aluno pode fechar e continuar depois).
-- Missões de consulta comparam o resultado do aluno com o de uma consulta esperada
-  (aceitando apelidos, outra ordem de colunas e formas equivalentes, como `IN` no lugar de `OR`).
-- Missões de alteração comparam o banco inteiro depois do comando com o banco esperado.
-  Se não bater (por exemplo, um `UPDATE` sem `WHERE`), a alteração é desfeita automaticamente.
-- Dica disponível sempre; a solução é liberada após 3 tentativas sem sucesso.
-- **Modo livre**: o aluno experimenta qualquer comando numa cópia do banco, sem afetar o jogo.
-- **Caderno de bordo**: reúne os conceitos já aprendidos.
-- **Recomeçar**: botão na barra superior apaga o progresso e volta ao início (pede confirmação).
+## O que o jogo é, e o que não é
 
-## Estrutura
+**O SQL Planet é:**
+
+- uma introdução prática e guiada à escrita de consultas (DQL) e à manipulação de dados (DML) em SQL;
+- pensado para quem está começando: cada comando novo é apresentado na hora em que a história precisa dele;
+- um ambiente seguro para errar, porque comandos que estragariam o banco são desfeitos automaticamente;
+- um complemento às suas aulas, para uma ou duas aulas práticas, para o laboratório ou para atividade extraclasse.
+
+**O SQL Planet não é:**
+
+- um curso completo de Banco de Dados: não trata de modelagem, normalização, criação de tabelas (DDL),
+  chaves e restrições, índices, transações, visões ou procedimentos;
+- uma cobertura completa de SQL: subconsultas, `LEFT`/`RIGHT JOIN`, `UNION` e funções de texto e data ficam de fora;
+- um substituto do professor: o jogo dá dicas e mostra soluções, mas não explica o porquê com a profundidade de uma aula;
+- uma ferramenta de avaliação formal: ainda não há registro do desempenho dos alunos para o professor
+  (veja [Funcionalidades futuras](#funcionalidades-futuras));
+- um SGBD real: o jogo usa SQLite dentro do navegador, e alguns detalhes de sintaxe podem variar em
+  MySQL, PostgreSQL ou SQL Server (por exemplo, `LIMIT` é `TOP` no SQL Server).
+
+---
+
+## Para quem e quanto tempo
+
+- **Público:** estudantes de cursos técnicos, tecnólogos e graduações em Computação, em disciplinas
+  introdutórias de Banco de Dados. Não exige conhecimento prévio de SQL.
+- **Duração:** de 1 a 2 horas para as 41 missões, dependendo da turma.
+- **Equipamento:** qualquer computador com navegador atualizado. Funciona no celular, mas digitar SQL
+  é bem mais confortável com teclado.
+- **Idioma:** português.
+
+---
+
+## Conteúdo
+
+São 41 missões divididas em 7 capítulos. Cada capítulo introduz poucos conceitos e os retoma nos seguintes.
+
+| Capítulo | Missões | Conceitos |
+|---|---|---|
+| 1. A queda | 1 a 6 | `SELECT *`, escolha de colunas, `DISTINCT`, `WHERE`, `AND` |
+| 2. Vale Cristal | 7 a 12 | `IS NULL`, `INSERT`, `UPDATE` |
+| 3. Negócios | 13 a 19 | `OR` com parênteses, `IN`, contas no `SET`, `LIKE`, `ORDER BY`, `LIMIT`, comparações (`>`, `<`, `<>` etc.) |
+| 4. O relatório | 20 a 27 | `COUNT`, `SUM`, `AVG`, `MAX`, `MIN`, `GROUP BY`, `HAVING` |
+| 5. Peças e pilotos | 28 a 34 | `JOIN ... ON`, nomes qualificados (`tabela.coluna`), `JOIN` com `GROUP BY` |
+| 6. O resgate | 35 a 38 | `DELETE`, `UPDATE` de várias colunas |
+| 7. Decolagem | 39 a 41 | revisão: `DELETE` com `LIKE`, `UPDATE` com `IN`, consulta final |
+
+### O banco de dados do planeta
+
+As tabelas já existem quando o jogo começa. O aluno só consulta e altera os dados.
 
 ```
-public/                     arquivos servidos (o jogo inteiro)
-  index.html
-  css/style.css
-  js/engine.js              motor: execução, validação, desfazer (roda também no Node)
-  js/game.js                interface
-  js/scenes.js              cenários e retratos em SVG
-  js/content/pt-BR/         conteúdo do idioma: seed.js (banco), missions.js (roteiro), ui.js (textos)
-  assets/sprites/           placeholder e skins do astronauta (skins/)
-  vendor/sqljs/             sql.js 1.17.0 (MIT)
-  fonts/                    Chakra Petch, Atkinson Hyperlegible, JetBrains Mono (SIL OFL)
-tests/run-missions.js       joga o roteiro completo e testa erros comuns
-deploy/nginx-host-snippet.conf
-Dockerfile, nginx.conf, docker-compose.yml
+colonia   (id, nome, lider_id)
+habitante (id, nome, colonia_id, especie, profissao, creditos, status)
+item      (nome, proprietario_id)
 ```
 
-## Skins do astronauta
+- `habitante.colonia_id` referencia `colonia.id`;
+- `colonia.lider_id` referencia `habitante.id`;
+- `item.proprietario_id` referencia `habitante.id` (e é `NULL` quando o item não tem dono).
 
-O jogador escolhe a skin na tela inicial ou em Menu > Trocar a skin do astronauta. A escolha fica salva
-no navegador e não se perde ao recomeçar o jogo.
+Os **valores** gravados não têm acentos (`'amigavel'`, `'medico'`), para evitar que erros de digitação
+atrapalhem o aprendizado. Os textos da história têm acentuação normal.
 
-- **Onde colocar:** `public/assets/sprites/skins/`
-- **Nomes dos arquivos:** `astronauta-01.png` a `astronauta-10.png`
-- **Lista e nomes exibidos:** `public/assets/sprites/skins/skins.js` (uma linha por skin; para mais de 10, acrescente linhas).
-  Linhas cujo arquivo não existe são ignoradas, então não é preciso apagar nada se você fizer menos skins.
-  A primeira skin existente é a padrão.
-- **Tamanho:** 256 × 384 px (proporção 2:3); para mais nitidez, 512 × 768 px.
-- **Formato:** PNG com fundo transparente, corpo inteiro, pés na borda de baixo, olhando para a direita.
+Logo no início, o próprio aluno se cadastra na tabela `habitante` com um `INSERT`, e a partir daí passa a
+ser dono de itens, ganhar e gastar créditos e aparecer nos resultados das consultas.
 
-Enquanto nenhuma skin existir, o jogo usa o placeholder `public/assets/sprites/astronauta-placeholder.svg`.
+---
 
-## Sprites dos personagens
+## Como o jogo corrige as respostas
 
-Pasta: `public/assets/sprites/personagens/`. Arquivos: `aria.png`, `tobias.png`, `oskar.png`, `bip.png`, `nix.png`,
-`aurora.png`, `mira.png`. PNG transparente, corpo inteiro, pés na borda de baixo, olhando para a esquerda,
-cerca de 512 px de altura. Configuração (e opção de espelhar) em `personagens.js`, na mesma pasta.
-Personagem sem arquivo continua com o desenho simples gerado pelo código.
+- **Consultas (SELECT):** o jogo compara o resultado do aluno com o resultado esperado, e não o texto do
+  comando. Por isso aceita formas equivalentes: apelidos (`AS`), outra ordem de colunas, `IN` no lugar de
+  vários `OR`, `INNER JOIN` ou `JOIN` etc. A ordem das linhas só conta quando a missão pede ordenação.
+- **Alterações (INSERT, UPDATE, DELETE):** o jogo compara o banco inteiro depois do comando com o estado
+  esperado. Se não bater, a alteração é **desfeita** e o aluno tenta de novo. Assim, um `UPDATE` ou um
+  `DELETE` sem `WHERE` vira uma lição, e não um jogo quebrado.
+- **Conceito exigido:** algumas missões exigem o recurso que estão ensinando. A missão de `GROUP BY`, por
+  exemplo, não aceita outra solução que chegue ao mesmo resultado sem agrupar.
+- **Mensagens de erro:** os erros do banco aparecem traduzidos e explicados ("a coluna X não existe",
+  "erro de sintaxe perto de...", "há 5 valores para 6 colunas"), e o jogo indica quando sobram ou faltam
+  linhas ou colunas no resultado.
+- Comandos de DDL (`CREATE`, `DROP`, `ALTER`) são recusados com uma explicação.
 
-Se um recorte vier com borda branca, pontinhos soltos ou contorno serrilhado, rode
-`python3 tools/limpar-sprites.py public/assets/sprites/personagens/*.png`
-(requer `pip install pillow numpy scipy`). O script sobrescreve os arquivos; os originais ficam no histórico do git.
+---
 
-## Modo de teste
+## Recursos para o aluno
 
-Acrescente `?missao=N` ao endereço para abrir direto na missão N, com o banco no estado em que estaria
-(as missões anteriores são resolvidas automaticamente). `?missao=42` abre a tela final.
-Nesse modo nada é salvo no navegador e nada é enviado ao Umami.
+- **Dica**, sempre disponível em cada missão.
+- **Ver solução**, liberada depois de 3 tentativas sem sucesso.
+- **Caderno de bordo**, que reúne a explicação de cada conceito já aprendido, para revisão.
+- **Painel do banco de dados**, com tabelas e colunas sempre visíveis; um clique escreve o nome no terminal.
+- **Modo livre**, para experimentar qualquer comando numa cópia do banco, sem afetar o jogo.
+- **Progresso salvo** no navegador: o aluno pode fechar e continuar depois, **no mesmo computador e navegador**.
+- **Recomeçar**, para apagar o progresso e jogar desde o início.
+- **Skins**: o aluno escolhe a aparência do astronauta.
+- Ao final, uma tela com o tempo de jogo e o número de comandos executados.
+
+---
+
+## Sugestões de uso em aula
+
+- **Antes da teoria:** deixe a turma jogar o capítulo 1 e use as dúvidas que surgirem para abrir a aula sobre `SELECT` e `WHERE`.
+- **Depois da teoria:** use o jogo como lista de exercícios contextualizada, um ou dois capítulos por aula.
+- **Em duplas:** um aluno digita e o outro lê a missão e consulta o painel do banco. Revezem a cada capítulo.
+- **Pausas para discussão** que costumam render:
+  - por que `= NULL` não funciona e `IS NULL` funciona (missão 7);
+  - o que aconteceria com um `UPDATE` sem `WHERE` (missões 10 e 11);
+  - por que o `OR` sem parênteses traz habitantes hostis (missão 13);
+  - a diferença entre `WHERE` e `HAVING` (missão 26);
+  - por que é preciso escrever `habitante.nome` e `colonia.nome` num `JOIN` (missão 31);
+  - por que comprar o cristal exige dois comandos: tirar os créditos e transferir o item (missões 28 e 29).
+- **Modo livre como desafio:** depois de terminar, peça perguntas novas sobre o planeta. Por exemplo:
+  "quantos itens cada habitante tem?", "qual colônia tem mais humanos?", "quem é dono de itens com 'cristal' no nome?".
+- **Comprovação:** enquanto não há painel do professor, peça uma captura da tela final (tempo e comandos executados).
+
+### Cuidados
+
+- O progresso fica no navegador. Em computadores de laboratório compartilhados, outro aluno verá o jogo
+  salvo; oriente a usar **Recomeçar** ao iniciar. Numa janela anônima, o progresso se perde ao fechá-la.
+- O botão **Ver solução** existe para não deixar ninguém travado. Vale combinar com a turma quando usá-lo,
+  e pedir que o aluno explique a solução que consultou.
+
+---
+
+## Funcionalidades futuras
+
+- **Painel do professor:** criar turmas com um código de acesso, acompanhar em que missão cada aluno está,
+  ver as missões em que a turma mais erra e exportar um relatório de desempenho.
+- **Versão em inglês**, com seletor de idioma, para uso em cursos e parcerias internacionais.
+
+---
 
 ## Sobre o projeto
 
-O SQL Planet é resultado de um projeto de pesquisa realizado no Instituto Federal do Triângulo Mineiro (IFTM),
-campus Ituiutaba, com apoio financeiro por meio do Edital 014/2018. O projeto foi premiado como Trabalho Destaque
-no IX Seminário de Iniciação Científica e Inovação Tecnológica do IFTM (IX SIN), em 2019
-([lista de premiados](https://iftm.edu.br/sin/2019/download/lista_alunos_destaques_ix_sin_iftm.pdf), página 3,
-Sessão III - PIBITI IFTM).
+O SQL Planet é resultado de um projeto de pesquisa realizado no **Instituto Federal do Triângulo Mineiro (IFTM),
+campus Ituiutaba**, com apoio financeiro por meio do **Edital 014/2018**.
 
-Artigo apresentado no SBGames 2019:
-[PDF](https://www.sbgames.org/sbgames2019/files/papers/EducacaoShort/197137.pdf).
+**Prêmio**
 
-No jogo, essas informações ficam no rodapé, na tela inicial e em Menu > Sobre o projeto.
+- **Trabalho Destaque** no IX Seminário de Iniciação Científica e Inovação Tecnológica do IFTM (IX SIN), 2019.
+  [Lista de trabalhos destaque (PDF)](https://iftm.edu.br/sin/2019/download/lista_alunos_destaques_ix_sin_iftm.pdf),
+  página 3, Sessão III - PIBITI IFTM.
 
-## Estatísticas de acesso (Umami)
+**Publicação**
 
-1. No Umami (https://stats.andrebatista.dev.br), crie um site "SQL Planet" com o domínio `andrebatista.dev.br`.
-2. Copie o Website ID para `websiteId` em `public/js/analytics-config.js`.
-3. Commit, push e, na VPS, `git pull && docker compose up -d --build`.
+- Artigo apresentado no SBGames 2019, o Simpósio Brasileiro de Jogos e Entretenimento Digital.
+  [Artigo (PDF)](https://www.sbgames.org/sbgames2019/files/papers/EducacaoShort/197137.pdf)
 
-Com `websiteId` vazio, nada é enviado. Só acessos vindos de `andrebatista.dev.br` são contados.
-Além das visitas, o jogo registra os eventos `jogo-iniciado`, `missao-concluida` (missão, número e capítulo),
-`jogo-concluido` (minutos e comandos), `jogo-recomecado` e `skin-trocada`. Nome do jogador e comandos SQL não são enviados.
+---
 
-## Rodar localmente
+## Créditos
 
-```bash
-npm install        # só para os testes
-npm test           # joga as 41 missões no motor
-npm run dev        # abre em http://localhost:8080
-```
+<sub>As ilustrações dos personagens e as skins do astronauta foram geradas com inteligência artificial (ChatGPT)
+e editadas para o jogo. Os cenários são desenhos vetoriais feitos em código.
+O banco de dados do jogo usa o [sql.js](https://github.com/sql-js/sql.js) (SQLite para navegadores).
+Fontes: Chakra Petch, Atkinson Hyperlegible e JetBrains Mono (SIL Open Font License).</sub>
 
-## Deploy na VPS (andrebatista.dev.br/sql-planet/)
-
-1. Na VPS, clone o repositório (uma única vez) e suba o container:
-   ```bash
-   cd /root
-   git clone https://github.com/andreluizfrancabatista/sql-planet.git
-   cd sql-planet
-   docker compose up -d --build
-   ```
-   O container escuta só em `127.0.0.1:8090`. Se essa porta já estiver em uso, troque em `docker-compose.yml`
-   e no `proxy_pass` do passo 2.
-
-2. No Nginx do host (`/etc/nginx/sites-available/andrebatista`), cole os blocos de
-   `deploy/nginx-host-snippet.conf` dentro do `server` HTTPS e acrescente a exceção
-   `(?!/sql-planet/)` na regex de cache da linha ~47, ao lado de `(?!/horarios-escolares/)`. Depois:
-   ```bash
-   nginx -t && systemctl reload nginx
-   ```
-
-3. Atualizações seguem o fluxo de sempre:
-   ```bash
-   cd /root/sql-planet && git pull && docker compose up -d --build
-   ```
-
-## Preparado para o futuro
-
-- **Inglês:** crie `public/js/content/en/` com `seed.js`, `missions.js` e `ui.js` nas mesmas chaves e troque
-  os `<script>` (ou adicione um seletor de idioma). O motor não depende de idioma.
-- **Painel do professor:** o jogo emite eventos (`game_start`, `mission_start`, `attempt`, `mission_complete`,
-  `game_complete`, `restart`, `skin_change`) como `CustomEvent('sqlplanet')` em `window` e via `window.SQLPlanetHooks.onEvent`.
-  Um módulo futuro pode enviá-los a uma API (com nome e código de turma) sem mudar o motor.
+Informações técnicas para quem quiser instalar ou modificar o jogo: [DESENVOLVIMENTO.md](DESENVOLVIMENTO.md).
