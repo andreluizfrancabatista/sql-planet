@@ -5,7 +5,7 @@
  *   Todo evento relevante é emitido com emit(tipo, dados):
  *     - como CustomEvent 'sqlplanet' em window (event.detail = { type, data })
  *     - e, se existir, window.SQLPlanetHooks.onEvent(type, data)
- *   Tipos: game_start, mission_start, attempt, mission_complete, game_complete, restart.
+ *   Tipos: game_start, mission_start, attempt, mission_complete, game_complete, restart, skin_change.
  *   Um módulo futuro pode escutar esses eventos e enviá-los a um servidor.
  */
 (function () {
@@ -571,6 +571,8 @@
       closeMenu();
       if (action === 'restart') $('restart-dialog').showModal();
       if (action === 'reference') { renderNotebook(); $('reference-dialog').showModal(); }
+      if (action === 'skin') openSkinPicker();
+      if (action === 'about') $('about-dialog').showModal();
     });
     $('btn-restart-no').addEventListener('click', () => $('restart-dialog').close());
     $('btn-restart-yes').addEventListener('click', () => { $('restart-dialog').close(); restart(); });
@@ -593,16 +595,90 @@
       $('sql-input').focus();
     });
 
-    // sprite do jogador: usa o placeholder se o arquivo final ainda não existir
-    const sprite = $('player-sprite');
-    sprite.addEventListener('error', () => {
-      const fb = sprite.getAttribute('data-fallback');
-      if (fb && !sprite.src.endsWith(fb)) sprite.src = fb;
-    });
-    if (sprite.complete && sprite.naturalWidth === 0) sprite.src = sprite.getAttribute('data-fallback');
+    // skins, "sobre o projeto" e "recomeçar"
+    $('btn-start-skin').addEventListener('click', openSkinPicker);
+    $('btn-restart').addEventListener('click', () => $('restart-dialog').showModal());
+    document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => {
+      const dlg = $(b.getAttribute('data-open'));
+      if (dlg && !dlg.open) dlg.showModal();
+    }));
 
     // guarda o tempo de jogo ao sair
     window.addEventListener('pagehide', () => { if (state.db) save(); });
+  }
+
+  /* ---------- skins do astronauta ---------- */
+
+  const SKIN_KEY = 'sqlplanet.skin';
+  const SKIN_DIR = 'assets/sprites/skins/';
+  const PLACEHOLDER = 'assets/sprites/astronauta-placeholder.svg';
+  let availableSkins = null; // [{ file, name, url }]
+
+  /** Descobre quais skins da lista realmente existem (arquivos ausentes são ignorados). */
+  function loadSkins() {
+    if (availableSkins) return Promise.resolve(availableSkins);
+    const list = Array.isArray(window.SQLPlanetSkins) ? window.SQLPlanetSkins : [];
+    return Promise.all(list.map((sk) => new Promise((resolve) => {
+      const img = new Image();
+      const url = SKIN_DIR + sk.file;
+      img.onload = () => resolve(Object.assign({ url }, sk));
+      img.onerror = () => resolve(null);
+      img.src = url;
+    }))).then((res) => {
+      availableSkins = res.filter(Boolean);
+      return availableSkins;
+    });
+  }
+
+  function savedSkin() {
+    try { return localStorage.getItem(SKIN_KEY); } catch (e) { return null; }
+  }
+
+  function currentSkinUrl() {
+    const skins = availableSkins || [];
+    const chosen = skins.find((sk) => sk.file === savedSkin());
+    if (chosen) return chosen.url;
+    return skins.length ? skins[0].url : PLACEHOLDER;
+  }
+
+  function applySkin() {
+    const url = currentSkinUrl();
+    $('player-sprite').src = url;
+    $('start-skin-preview').src = url;
+  }
+
+  function chooseSkin(file) {
+    try { localStorage.setItem(SKIN_KEY, file); } catch (e) { /* ignora */ }
+    applySkin();
+    renderSkinGrid();
+    emit('skin_change', { skin: file });
+  }
+
+  function renderSkinGrid() {
+    const grid = $('skin-grid');
+    const skins = availableSkins || [];
+    const current = currentSkinUrl();
+    $('skin-empty').hidden = skins.length > 0;
+    grid.innerHTML = '';
+    for (const sk of skins) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'skin-option';
+      b.setAttribute('aria-pressed', String(sk.url === current));
+      b.innerHTML = `<img src="${escapeHtml(sk.url)}" alt=""><span>${escapeHtml(sk.name)}</span>`;
+      b.addEventListener('click', () => chooseSkin(sk.file));
+      grid.appendChild(b);
+    }
+  }
+
+  function openSkinPicker() {
+    loadSkins().then(() => {
+      renderSkinGrid();
+      const dlg = $('skin-dialog');
+      if (!dlg.open) dlg.showModal();
+      const pressed = dlg.querySelector('[aria-pressed="true"]');
+      if (pressed) pressed.focus();
+    });
   }
 
   /* ---------- inicialização ---------- */
@@ -612,6 +688,7 @@
     renderSchema();
     $('start-dialog').showModal();
     $('start-art').innerHTML = S.sceneSVG('queda');
+    loadSkins().then(applySkin);
     try {
       state.SQL = await window.initSqlJs({ locateFile: (f) => 'vendor/sqljs/' + f });
     } catch (e) {

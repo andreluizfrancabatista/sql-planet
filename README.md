@@ -1,7 +1,6 @@
 # SQL Planet
 
-Jogo educacional para aprender SQL, inspirado no [SQL Island](https://sql-island.informatik.uni-kl.de/).
-O jogador é um astronauta cuja nave caiu no planeta Kalyx. Para voltar para casa, precisa
+Jogo educacional para aprender SQL. O jogador é um astronauta cuja nave caiu no planeta Kalyx. Para voltar para casa, precisa
 cumprir 41 missões em 7 capítulos, escrevendo comandos SQL no banco de dados do planeta.
 
 Foco: **DQL** (SELECT) e **DML** (INSERT, UPDATE, DELETE). DDL não faz parte do jogo: as tabelas já existem.
@@ -30,6 +29,7 @@ Duração prevista: 1 a 2 horas.
 - Dica disponível sempre; a solução é liberada após 3 tentativas sem sucesso.
 - **Modo livre**: o aluno experimenta qualquer comando numa cópia do banco, sem afetar o jogo.
 - **Caderno de bordo**: reúne os conceitos já aprendidos.
+- **Recomeçar**: botão na barra superior apaga o progresso e volta ao início (pede confirmação).
 
 ## Estrutura
 
@@ -41,7 +41,7 @@ public/                     arquivos servidos (o jogo inteiro)
   js/game.js                interface
   js/scenes.js              cenários e retratos em SVG
   js/content/pt-BR/         conteúdo do idioma: seed.js (banco), missions.js (roteiro), ui.js (textos)
-  assets/sprites/           sprite do astronauta
+  assets/sprites/           placeholder e skins do astronauta (skins/)
   vendor/sqljs/             sql.js 1.17.0 (MIT)
   fonts/                    Chakra Petch, Atkinson Hyperlegible, JetBrains Mono (SIL OFL)
 tests/run-missions.js       joga o roteiro completo e testa erros comuns
@@ -49,17 +49,33 @@ deploy/nginx-host-snippet.conf
 Dockerfile, nginx.conf, docker-compose.yml
 ```
 
-## Sprite do astronauta
+## Skins do astronauta
 
-O jogo procura `public/assets/sprites/astronauta.png`. Enquanto ele não existir, aparece o placeholder
-`astronauta-placeholder.svg`.
+O jogador escolhe a skin na tela inicial ou em Menu > Trocar a skin do astronauta. A escolha fica salva
+no navegador e não se perde ao recomeçar o jogo.
 
-- **Tamanho:** 256 × 384 px (proporção 2:3). Se quiser mais nitidez em telas de alta densidade, use 512 × 768 px.
-- **Formato:** PNG com fundo transparente.
-- **Enquadramento:** corpo inteiro, pés encostados na borda de baixo, olhando para a direita
-  (os personagens com quem ele fala aparecem do lado direito da cena).
+- **Onde colocar:** `public/assets/sprites/skins/`
+- **Nomes dos arquivos:** `astronauta-01.png` a `astronauta-10.png`
+- **Lista e nomes exibidos:** `public/assets/sprites/skins/skins.js` (uma linha por skin; para mais de 10, acrescente linhas).
+  Linhas cujo arquivo não existe são ignoradas, então não é preciso apagar nada se você fizer menos skins.
+  A primeira skin existente é a padrão.
+- **Tamanho:** 256 × 384 px (proporção 2:3); para mais nitidez, 512 × 768 px.
+- **Formato:** PNG com fundo transparente, corpo inteiro, pés na borda de baixo, olhando para a direita.
 
-Basta salvar o arquivo com esse nome e fazer o deploy; nenhum código precisa mudar.
+Enquanto nenhuma skin existir, o jogo usa o placeholder `public/assets/sprites/astronauta-placeholder.svg`.
+
+## Sobre o projeto
+
+O SQL Planet é resultado de um projeto de pesquisa realizado no Instituto Federal do Triângulo Mineiro (IFTM),
+campus Ituiutaba, com apoio financeiro por meio do Edital 014/2018. O projeto foi premiado como Trabalho Destaque
+no IX Seminário de Iniciação Científica e Inovação Tecnológica do IFTM (IX SIN), em 2019
+([lista de premiados](https://iftm.edu.br/sin/2019/download/lista_alunos_destaques_ix_sin_iftm.pdf), página 3,
+Sessão III - PIBITI IFTM).
+
+Artigo apresentado no SBGames 2019:
+[PDF](https://www.sbgames.org/sbgames2019/files/papers/EducacaoShort/197137.pdf).
+
+No jogo, essas informações ficam no rodapé, na tela inicial e em Menu > Sobre o projeto.
 
 ## Rodar localmente
 
@@ -98,5 +114,5 @@ npm run dev        # abre em http://localhost:8080
 - **Inglês:** crie `public/js/content/en/` com `seed.js`, `missions.js` e `ui.js` nas mesmas chaves e troque
   os `<script>` (ou adicione um seletor de idioma). O motor não depende de idioma.
 - **Painel do professor:** o jogo emite eventos (`game_start`, `mission_start`, `attempt`, `mission_complete`,
-  `game_complete`, `restart`) como `CustomEvent('sqlplanet')` em `window` e via `window.SQLPlanetHooks.onEvent`.
+  `game_complete`, `restart`, `skin_change`) como `CustomEvent('sqlplanet')` em `window` e via `window.SQLPlanetHooks.onEvent`.
   Um módulo futuro pode enviá-los a uma API (com nome e código de turma) sem mudar o motor.

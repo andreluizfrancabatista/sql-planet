@@ -27,11 +27,14 @@
 
     <div class="topbar-actions">
       <button id="btn-sandbox" class="btn btn-ghost" type="button" aria-pressed="false">Modo livre</button>
+      <button id="btn-restart" class="btn btn-ghost" type="button">Recomeçar</button>
       <div class="menu">
         <button id="btn-menu" class="btn btn-ghost" type="button" aria-haspopup="true" aria-expanded="false">Menu</button>
         <div id="menu-panel" class="menu-panel" hidden>
+          <button type="button" data-action="skin">Trocar a skin do astronauta</button>
           <button type="button" data-action="reference">Caderno de bordo</button>
-          <button type="button" data-action="restart" class="danger">Reiniciar o jogo</button>
+          <button type="button" data-action="about">Sobre o projeto</button>
+          <button type="button" data-action="restart" class="danger">Recomeçar do zero</button>
         </div>
       </div>
     </div>
@@ -47,8 +50,7 @@
       <div class="scene" id="scene">
         <div class="scene-bg" id="scene-bg"></div>
         <img id="player-sprite" class="player-sprite" alt="Você, o astronauta"
-             src="assets/sprites/astronauta.png"
-             data-fallback="assets/sprites/astronauta-placeholder.svg">
+             src="assets/sprites/astronauta-placeholder.svg">
         <figure class="npc" id="npc" hidden>
           <div class="npc-portrait" id="npc-portrait"></div>
         </figure>
@@ -101,6 +103,14 @@
     </aside>
   </main>
 
+  <footer class="site-footer">
+    <p>O SQL Planet é resultado de um projeto de pesquisa do Instituto Federal do Triângulo Mineiro, campus Ituiutaba.</p>
+    <p class="footer-links">
+      <button type="button" class="link" data-open="about-dialog">Sobre o projeto</button>
+      <a href="https://www.sbgames.org/sbgames2019/files/papers/EducacaoShort/197137.pdf" target="_blank" rel="noopener">Artigo apresentado no SBGames 2019 (PDF)</a>
+    </p>
+  </footer>
+
   <!-- Tela inicial -->
   <dialog id="start-dialog" class="modal start">
     <div class="start-art" id="start-art" aria-hidden="true"></div>
@@ -112,7 +122,7 @@
         <p class="dim" id="start-resume-text"></p>
         <div class="row">
           <button id="btn-resume" class="btn btn-primary" type="button">Continuar de onde parei</button>
-          <button id="btn-new" class="btn btn-ghost" type="button">Começar do zero</button>
+          <button id="btn-new" class="btn btn-ghost" type="button">Recomeçar do zero</button>
         </div>
       </div>
       <form id="start-form" class="start-form" hidden>
@@ -120,8 +130,13 @@
         <input id="player-name" maxlength="20" autocomplete="nickname" placeholder="Seu nome (até 20 letras)">
         <p class="dim small">Seu nome será cadastrado no banco do planeta durante o jogo.</p>
         <p id="name-error" class="error small" hidden></p>
+        <div class="skin-choice">
+          <img id="start-skin-preview" class="skin-preview" alt="" src="assets/sprites/astronauta-placeholder.svg">
+          <button id="btn-start-skin" class="btn btn-ghost btn-small" type="button">Escolher a skin do astronauta</button>
+        </div>
         <button class="btn btn-primary" type="submit">Começar a missão</button>
       </form>
+      <p class="start-about small"><button type="button" class="link" data-open="about-dialog">Sobre o projeto e o artigo</button></p>
       <p id="loading" class="dim">Ligando os sistemas da nave...</p>
     </div>
   </dialog>
@@ -132,6 +147,30 @@
     <div class="row">
       <button id="btn-restart-yes" class="btn btn-danger" type="button">Sim, reiniciar</button>
       <button id="btn-restart-no" class="btn btn-ghost" type="button">Cancelar</button>
+    </div>
+  </dialog>
+
+  <!-- Skins do astronauta -->
+  <dialog id="skin-dialog" class="modal">
+    <h2>Skin do astronauta</h2>
+    <p id="skin-empty" class="dim" hidden>Nenhuma skin foi instalada ainda. Por enquanto o astronauta usa o desenho provisório.</p>
+    <div id="skin-grid" class="skin-grid" role="group" aria-label="Skins disponíveis"></div>
+    <div class="row"><button class="btn btn-primary" type="button" data-close>Pronto</button></div>
+  </dialog>
+
+  <!-- Sobre o projeto -->
+  <dialog id="about-dialog" class="modal about">
+    <h2>Sobre o projeto</h2>
+    <p>O SQL Planet é resultado de um projeto de pesquisa realizado no Instituto Federal do Triângulo Mineiro (IFTM),
+      campus Ituiutaba, com apoio financeiro por meio do Edital 014/2018.</p>
+    <p>O projeto foi premiado como Trabalho Destaque no IX Seminário de Iniciação Científica e Inovação Tecnológica
+      do IFTM (IX SIN), em 2019.
+      <a href="https://iftm.edu.br/sin/2019/download/lista_alunos_destaques_ix_sin_iftm.pdf" target="_blank" rel="noopener">Ver a lista de trabalhos destaque (PDF)</a>,
+      página 3, Sessão III - PIBITI IFTM.</p>
+    <p>O jogo foi apresentado em artigo no SBGames 2019, o Simpósio Brasileiro de Jogos e Entretenimento Digital.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="https://www.sbgames.org/sbgames2019/files/papers/EducacaoShort/197137.pdf" target="_blank" rel="noopener">Baixar o artigo (PDF)</a>
+      <button class="btn btn-ghost" type="button" data-close>Fechar</button>
     </div>
   </dialog>
 
@@ -160,6 +199,7 @@
     </div>
   </dialog>
 
+  <script src="assets/sprites/skins/skins.js"></script>
   <script src="vendor/sqljs/sql-wasm.js"></script>
   <script src="js/content/pt-BR/seed.js"></script>
   <script src="js/content/pt-BR/ui.js"></script>

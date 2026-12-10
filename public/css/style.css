@@ -252,6 +252,35 @@ table.grid td.null { color: var(--dim); font-style: italic; }
 .end-stats dt { font-size: .85rem; color: var(--dim); }
 .end-stats dd { margin: 2px 0 0; font: 700 1.5rem/1.2 var(--f-display); }
 
+
+/* ---------- links, rodapé e "sobre" ---------- */
+a { color: var(--crystal); text-underline-offset: 3px; }
+a:hover { color: #8ee6dc; }
+a.btn { display: inline-block; text-decoration: none; }
+a.btn-primary, a.btn-primary:hover { color: #241a05; }
+.link { all: unset; cursor: pointer; color: var(--crystal); text-decoration: underline; text-underline-offset: 3px; }
+.link:hover { color: #8ee6dc; }
+.link:focus-visible { outline: 3px solid var(--sulfur); outline-offset: 2px; border-radius: 2px; }
+.site-footer { max-width: 1440px; margin: 0 auto; padding: 18px 24px 32px; border-top: 1px solid var(--line); color: var(--dim); font-size: .9rem; }
+.site-footer p { margin: 0 0 6px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.about p { max-width: 62ch; }
+.start-about { margin: 18px 0 0; }
+
+/* ---------- skins ---------- */
+.skin-choice { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.skin-preview { width: 48px; height: 72px; object-fit: contain; background: #120e2a; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 4px; }
+.skin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; margin-top: 8px; }
+.skin-option {
+  all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 10px 8px; border: 2px solid var(--line); border-radius: var(--r-sm); background: #120e2a;
+  font: 500 .9rem/1.2 var(--f-display); text-align: center;
+}
+.skin-option img { width: 64px; height: 96px; object-fit: contain; }
+.skin-option:hover { border-color: var(--dim); }
+.skin-option[aria-pressed="true"] { border-color: var(--sulfur); background: rgba(242, 184, 75, .1); }
+.skin-option:focus-visible { outline: 3px solid var(--sulfur); outline-offset: 2px; }
+
 /* ---------- responsivo ---------- */
 @media (max-width: 1100px) {
   .layout { grid-template-columns: 1fr; grid-template-areas: "stage" "console" "sidebar"; }
@@ -262,6 +291,9 @@ table.grid td.null { color: var(--dim); font-style: italic; }
   .topbar { grid-template-columns: 1fr auto; padding: 10px 14px; gap: 10px; }
   .trajectory { grid-column: 1 / -1; grid-row: 2; }
   .brand-name { font-size: 1.1rem; }
+  .topbar-actions { gap: 4px; }
+  .topbar-actions .btn { padding: .6em .7em; font-size: .85rem; }
+  .brand-name { display: none; }
   .layout { padding: 14px 12px 32px; }
   .stage { grid-template-columns: 1fr; }
   .scene { min-height: 230px; }
