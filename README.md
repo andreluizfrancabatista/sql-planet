@@ -156,8 +156,36 @@ campus Ituiutaba**, com apoio financeiro por meio do **Edital 014/2018**.
 
 **Publicação**
 
-- Artigo apresentado no SBGames 2019, o Simpósio Brasileiro de Jogos e Entretenimento Digital.
+- *SQL Planet: jogo online para ensino de linguagem SQL*, de André Luiz França Batista, Aurélio Pajuaba Nehme Filho,
+  Daniel Ramos Pimentel e Rodrigo Grassi Martins (IFTM, campus Ituiutaba). Artigo curto apresentado na trilha de
+  Educação do XVIII SBGames (Simpósio Brasileiro de Jogos e Entretenimento Digital), Rio de Janeiro, 2019.
   [Artigo (PDF)](https://www.sbgames.org/sbgames2019/files/papers/EducacaoShort/197137.pdf)
+
+### Como citar
+
+**ABNT (NBR 6023):**
+
+BATISTA, André Luiz França; NEHME FILHO, Aurélio Pajuaba; PIMENTEL, Daniel Ramos; MARTINS, Rodrigo Grassi.
+SQL Planet: jogo online para ensino de linguagem SQL. *In*: SIMPÓSIO BRASILEIRO DE JOGOS E ENTRETENIMENTO
+DIGITAL, 18., 2019, Rio de Janeiro. **Proceedings of SBGames 2019**. Porto Alegre: Sociedade Brasileira de
+Computação, 2019. p. 1220-1223. ISSN 2179-2259. Disponível em:
+https://www.sbgames.org/sbgames2019/files/papers/EducacaoShort/197137.pdf.
+
+**BibTeX:**
+
+```bibtex
+@inproceedings{batista2019sqlplanet,
+  author    = {Batista, André Luiz França and Nehme Filho, Aurélio Pajuaba and Pimentel, Daniel Ramos and Martins, Rodrigo Grassi},
+  title     = {{SQL Planet}: jogo online para ensino de linguagem {SQL}},
+  booktitle = {Proceedings of SBGames 2019 - XVIII Simpósio Brasileiro de Jogos e Entretenimento Digital (Education Track - Short Papers)},
+  address   = {Rio de Janeiro, RJ},
+  publisher = {Sociedade Brasileira de Computação},
+  pages     = {1220--1223},
+  year      = {2019},
+  issn      = {2179-2259},
+  url       = {https://www.sbgames.org/sbgames2019/files/papers/EducacaoShort/197137.pdf}
+}
+```
 
 ---
 
