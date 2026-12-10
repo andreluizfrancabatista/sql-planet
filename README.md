@@ -71,6 +71,10 @@ Pasta: `public/assets/sprites/personagens/`. Arquivos: `aria.png`, `tobias.png`,
 cerca de 512 px de altura. Configuração (e opção de espelhar) em `personagens.js`, na mesma pasta.
 Personagem sem arquivo continua com o desenho simples gerado pelo código.
 
+Se um recorte vier com borda branca, pontinhos soltos ou contorno serrilhado, rode
+`python3 tools/limpar-sprites.py public/assets/sprites/personagens/*.png`
+(requer `pip install pillow numpy scipy`). O script sobrescreve os arquivos; os originais ficam no histórico do git.
+
 ## Modo de teste
 
 Acrescente `?missao=N` ao endereço para abrir direto na missão N, com o banco no estado em que estaria
