@@ -76,6 +76,32 @@
       `</g>`;
   }
 
+  /* ---------- imagens da nave (opcionais) ----------
+   * Se os PNGs existirem em assets/sprites/nave/, substituem o desenho vetorial da nave.
+   * Cada imagem é encaixada numa área do cenário, mantendo a proporção original.
+   */
+  const SHIP_DIR = 'assets/sprites/nave/';
+  const SHIPS = {
+    caida: 'nave-caida.png',           // cenário "queda" e tela inicial
+    consertada: 'nave-consertada.png', // cenário "nave" (plataforma de lançamento)
+    decolando: 'nave-decolando.png'    // cenário "decolagem" (tela final)
+  };
+  const shipOk = {};
+
+  function preloadShips() {
+    return Promise.all(Object.keys(SHIPS).map((k) => new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => { shipOk[k] = true; resolve(); };
+      img.onerror = () => resolve();
+      img.src = SHIP_DIR + SHIPS[k];
+    })));
+  }
+
+  function shipImage(k, x, y, w, h, align) {
+    return `<image href="${SHIP_DIR + SHIPS[k]}" x="${x}" y="${y}" width="${w}" height="${h}" ` +
+      `preserveAspectRatio="${align || 'xMidYMax'} meet"/>`;
+  }
+
   const SCENES = {
     queda() {
       return sky('queda', '#151033', '#5a3a6e') +
@@ -84,8 +110,9 @@
         ridge(3, 330, 60, 60, '#3a2a5e') +
         ridge(5, 400, 40, 80, '#5b3b5c') +
         `<rect y="430" width="${W}" height="90" fill="#7a4a52"/>` +
-        ship(600, 430, true) +
-        `<ellipse cx="600" cy="452" rx="220" ry="18" fill="#4a2c3a" opacity=".7"/>`;
+        (shipOk.caida
+          ? `<ellipse cx="650" cy="456" rx="160" ry="12" fill="#4a2c3a" opacity=".6"/>` + shipImage('caida', 470, 260, 360, 200)
+          : ship(600, 430, true) + `<ellipse cx="600" cy="452" rx="220" ry="18" fill="#4a2c3a" opacity=".7"/>`);
     },
     vale() {
       let c = '';
@@ -129,16 +156,18 @@
         `<rect y="430" width="${W}" height="90" fill="#3b3a6e"/>` +
         `<rect x="520" y="430" width="480" height="14" fill="#5fd3c6" opacity=".5"/>` +
         `<rect x="560" y="300" width="10" height="130" fill="#8f86bd"/><rect x="960" y="300" width="10" height="130" fill="#8f86bd"/>` +
-        ship(780, 380, false);
+        (shipOk.consertada ? shipImage('consertada', 450, 230, 480, 204) : ship(780, 380, false));
     },
     decolagem() {
       return sky('decolagem', '#05041a', '#24185a') +
         stars(61, 220, 520, '#ffffff') +
         `<circle cx="180" cy="520" r="240" fill="#7a4a52"/><circle cx="180" cy="520" r="240" fill="none" stroke="#5fd3c6" stroke-width="6" opacity=".4"/>` +
-        `<g transform="translate(700 290) rotate(-20) scale(.9)">` +
-        `<path d="M-160 0 L-420 -14 L-420 20 Z" fill="#f2b84b" opacity=".55"/>` +
-        `<path d="M-160 4 L-300 4 L-160 12 Z" fill="#fff4d6"/></g>` +
-        `<g transform="translate(700 290) rotate(-20)">` + ship(0, 0, false).replace(/^<g transform="translate\(0 0\) ">/, '<g>') + `</g>`;
+        (shipOk.decolando
+          ? shipImage('decolando', 380, 30, 760, 440, 'xMidYMid')
+          : `<g transform="translate(700 290) rotate(-20) scale(.9)">` +
+            `<path d="M-160 0 L-420 -14 L-420 20 Z" fill="#f2b84b" opacity=".55"/>` +
+            `<path d="M-160 4 L-300 4 L-160 12 Z" fill="#fff4d6"/></g>` +
+            `<g transform="translate(700 290) rotate(-20)">` + ship(0, 0, false).replace(/^<g transform="translate\(0 0\) ">/, '<g>') + `</g>`);
     }
   };
 
@@ -208,5 +237,5 @@
     return `<svg viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${body}</svg>`;
   }
 
-  window.SQLPlanetScenes = { sceneSVG, portraitSVG };
+  window.SQLPlanetScenes = { sceneSVG, portraitSVG, preloadShips };
 })();

@@ -77,6 +77,13 @@ Se um recorte vier com borda branca, pontinhos soltos ou contorno serrilhado, ro
 `python3 tools/limpar-sprites.py public/assets/sprites/personagens/*.png`
 (requer `pip install pillow numpy scipy`). O script sobrescreve os arquivos; os originais ficam no histórico do git.
 
+## Imagens da nave
+
+Pasta: `public/assets/sprites/nave/` (veja o LEIA-ME.md da pasta). Arquivos: `nave-caida.png`,
+`nave-consertada.png` e `nave-decolando.png`. Sem o arquivo, o cenário usa o desenho vetorial.
+As posições e os tamanhos ficam em `public/js/scenes.js` (chamadas a `shipImage`); a imagem é encaixada
+na área mantendo a proporção original.
+
 ## Modo de teste
 
 Acrescente `?missao=N` ao endereço para abrir direto na missão N, com o banco no estado em que estaria

@@ -777,6 +777,7 @@
     $('start-dialog').showModal();
     $('start-art').innerHTML = S.sceneSVG('queda');
     initialSkin();
+    const shipsReady = S.preloadShips();
     try {
       state.SQL = await window.initSqlJs({ locateFile: (f) => 'vendor/sqljs/' + f });
     } catch (e) {
@@ -784,6 +785,8 @@
       return;
     }
     state.db = E.createDatabase(state.SQL, C.seed);
+    await shipsReady;
+    $('start-art').innerHTML = S.sceneSVG('queda');
 
     // Modo de teste: ?missao=N abre direto na missão N (N = total + 1 mostra o final)
     const testN = parseInt(new URLSearchParams(location.search).get('missao'), 10);
