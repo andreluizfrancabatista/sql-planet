@@ -87,9 +87,9 @@
     consertada: { file: 'nave/nave-consertada.png',         box: [455, 322, 290, 110] },
     decolando:  { file: 'nave/nave-decolando.png',          box: [560, 110, 500, 290], align: 'xMidYMid' },
     // objetos dos cenários (assets/sprites/cenarios/)
-    vale:       { file: 'cenarios/vale-domos-cristais.png', box: [370, 250, 460, 184] },
-    mercado:    { file: 'cenarios/dunas-mercado.png',       box: [440, 250, 320, 176] },
-    prisao:     { file: 'cenarios/cratera-prisao.png',      box: [450, 200, 300, 236] },
+    vale:       { file: 'cenarios/vale-domos-cristais.png', box: [470, 250, 460, 184] },
+    mercado:    { file: 'cenarios/dunas-mercado.png',       box: [540, 250, 320, 176] },
+    prisao:     { file: 'cenarios/cratera-prisao.png',      box: [550, 200, 300, 236] },
     planeta:    { file: 'cenarios/planeta-kalyx.png',       box: [-90, 250, 540, 540], align: 'xMidYMid' }
   };
   const IMG_DIR = 'assets/sprites/';

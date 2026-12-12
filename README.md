@@ -195,7 +195,7 @@ https://www.sbgames.org/sbgames2019/files/papers/EducacaoShort/197137.pdf.
 
 ## Créditos
 
-<sub>As ilustrações dos personagens, as skins do astronauta e a nave foram geradas com inteligência artificial (ChatGPT)
-e editadas para o jogo. Os fundos dos cenários são desenhos vetoriais feitos em código.
+<sub>As ilustrações dos personagens, as skins do astronauta, a nave, os objetos dos cenários e o planeta foram geradas com
+inteligência artificial (ChatGPT) e editadas para o jogo. O céu, as montanhas e o chão são desenhos vetoriais feitos em código.
 O banco de dados do jogo usa o [sql.js](https://github.com/sql-js/sql.js) (SQLite para navegadores).
 Fontes: Chakra Petch, Atkinson Hyperlegible e JetBrains Mono (SIL Open Font License).</sub>
