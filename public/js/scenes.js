@@ -76,29 +76,37 @@
       `</g>`;
   }
 
-  /* ---------- imagens da nave (opcionais) ----------
-   * Se os PNGs existirem em assets/sprites/nave/, substituem o desenho vetorial da nave.
-   * Cada imagem é encaixada numa área do cenário, mantendo a proporção original.
+  /* ---------- imagens dos cenários (opcionais) ----------
+   * Se o PNG existir, substitui o desenho vetorial correspondente.
+   * Cada imagem é encaixada na área "box" [x, y, largura, altura] do cenário (que mede 1200 x 520),
+   * mantendo a proporção original. Para mover ou redimensionar, altere só o box.
    */
-  const SHIP_DIR = 'assets/sprites/nave/';
-  const SHIPS = {
-    caida: 'nave-caida.png',           // cenário "queda" e tela inicial
-    consertada: 'nave-consertada.png', // cenário "nave" (plataforma de lançamento)
-    decolando: 'nave-decolando.png'    // cenário "decolagem" (tela final)
+  const IMAGES = {
+    // nave (assets/sprites/nave/)
+    caida:      { file: 'nave/nave-caida.png',              box: [470, 260, 360, 200] },
+    consertada: { file: 'nave/nave-consertada.png',         box: [455, 322, 290, 110] },
+    decolando:  { file: 'nave/nave-decolando.png',          box: [560, 110, 500, 290], align: 'xMidYMid' },
+    // objetos dos cenários (assets/sprites/cenarios/)
+    vale:       { file: 'cenarios/vale-domos-cristais.png', box: [370, 250, 460, 184] },
+    mercado:    { file: 'cenarios/dunas-mercado.png',       box: [440, 250, 320, 176] },
+    prisao:     { file: 'cenarios/cratera-prisao.png',      box: [450, 200, 300, 236] },
+    planeta:    { file: 'cenarios/planeta-kalyx.png',       box: [-90, 250, 540, 540], align: 'xMidYMid' }
   };
-  const shipOk = {};
+  const IMG_DIR = 'assets/sprites/';
+  const imgOk = {};
 
-  function preloadShips() {
-    return Promise.all(Object.keys(SHIPS).map((k) => new Promise((resolve) => {
+  function preloadImages() {
+    return Promise.all(Object.keys(IMAGES).map((k) => new Promise((resolve) => {
       const img = new Image();
-      img.onload = () => { shipOk[k] = true; resolve(); };
+      img.onload = () => { imgOk[k] = true; resolve(); };
       img.onerror = () => resolve();
-      img.src = SHIP_DIR + SHIPS[k];
+      img.src = IMG_DIR + IMAGES[k].file;
     })));
   }
 
-  function shipImage(k, x, y, w, h, align) {
-    return `<image href="${SHIP_DIR + SHIPS[k]}" x="${x}" y="${y}" width="${w}" height="${h}" ` +
+  function sceneImage(k) {
+    const { file, box, align } = IMAGES[k];
+    return `<image href="${IMG_DIR + file}" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" ` +
       `preserveAspectRatio="${align || 'xMidYMax'} meet"/>`;
   }
 
@@ -110,21 +118,27 @@
         ridge(3, 330, 60, 60, '#3a2a5e') +
         ridge(5, 400, 40, 80, '#5b3b5c') +
         `<rect y="430" width="${W}" height="90" fill="#7a4a52"/>` +
-        (shipOk.caida
-          ? `<ellipse cx="650" cy="456" rx="160" ry="12" fill="#4a2c3a" opacity=".6"/>` + shipImage('caida', 470, 260, 360, 200)
+        (imgOk.caida
+          ? `<ellipse cx="650" cy="456" rx="160" ry="12" fill="#4a2c3a" opacity=".6"/>` + sceneImage('caida')
           : ship(600, 430, true) + `<ellipse cx="600" cy="452" rx="220" ry="18" fill="#4a2c3a" opacity=".7"/>`);
     },
     vale() {
-      let c = '';
-      [[560, 430, 120, '#5fd3c6'], [620, 430, 80, '#8ee6dc'], [1080, 440, 150, '#5fd3c6'], [1140, 440, 90, '#b4f1ea'], [480, 440, 60, '#8ee6dc']]
-        .forEach((p) => { c += crystal(...p); });
+      let props;
+      if (imgOk.vale) {
+        props = sceneImage('vale');
+      } else {
+        let c = '';
+        [[560, 430, 120, '#5fd3c6'], [620, 430, 80, '#8ee6dc'], [1080, 440, 150, '#5fd3c6'], [1140, 440, 90, '#b4f1ea'], [480, 440, 60, '#8ee6dc']]
+          .forEach((p) => { c += crystal(...p); });
+        props = dome(760, 432, 90, '#cfe9e6') + dome(900, 434, 60, '#a9d6d1') + c;
+      }
       return sky('vale', '#14254a', '#3f7f8c') +
         stars(21, 90, 220, '#e9fbff') +
         `<circle cx="300" cy="90" r="40" fill="#f2e6c8" opacity=".9"/>` +
         ridge(7, 300, 70, 50, '#1f3d5c') +
         ridge(9, 370, 50, 70, '#2c5a66') +
         `<rect y="430" width="${W}" height="90" fill="#355f5a"/>` +
-        dome(760, 432, 90, '#cfe9e6') + dome(900, 434, 60, '#a9d6d1') + c;
+        props;
     },
     dunas() {
       return sky('dunas', '#2a2b4a', '#a9a3b8') +
@@ -132,9 +146,11 @@
         `<circle cx="1000" cy="120" r="70" fill="#f3efe4" opacity=".75"/>` +
         `<path d="M0 360 Q200 300 420 350 T840 340 T1200 330 L1200 520 L0 520 Z" fill="#8f8aa3"/>` +
         `<path d="M0 420 Q260 360 520 410 T1000 400 T1200 410 L1200 520 L0 520 Z" fill="#c7c2d1"/>` +
-        `<g transform="translate(700 420)"><path d="M-90 0 L0 -90 L90 0 Z" fill="#f2b84b"/><path d="M0 -90 L90 0 L40 0 Z" fill="#d99a2b"/><rect x="-14" y="-34" width="28" height="34" fill="#2e2558"/></g>` +
-        `<g transform="translate(880 426)"><path d="M-60 0 L0 -60 L60 0 Z" fill="#7d6fc1"/><path d="M0 -60 L60 0 L24 0 Z" fill="#5d50a3"/></g>` +
-        `<line x1="700" y1="330" x2="700" y2="300" stroke="#2e2558" stroke-width="4"/><path d="M700 300 l30 8 l-30 8 Z" fill="#5fd3c6"/>`;
+        (imgOk.mercado
+          ? sceneImage('mercado')
+          : `<g transform="translate(700 420)"><path d="M-90 0 L0 -90 L90 0 Z" fill="#f2b84b"/><path d="M0 -90 L90 0 L40 0 Z" fill="#d99a2b"/><rect x="-14" y="-34" width="28" height="34" fill="#2e2558"/></g>` +
+            `<g transform="translate(880 426)"><path d="M-60 0 L0 -60 L60 0 Z" fill="#7d6fc1"/><path d="M0 -60 L60 0 L24 0 Z" fill="#5d50a3"/></g>` +
+            `<line x1="700" y1="330" x2="700" y2="300" stroke="#2e2558" stroke-width="4"/><path d="M700 300 l30 8 l-30 8 Z" fill="#5fd3c6"/>`);
     },
     cratera() {
       return sky('cratera', '#1a0d22', '#6e2430') +
@@ -143,27 +159,37 @@
         ridge(13, 310, 90, 45, '#3a1626') +
         `<path d="M0 400 Q600 300 1200 400 L1200 520 L0 520 Z" fill="#5a1f2a"/>` +
         `<ellipse cx="600" cy="470" rx="640" ry="70" fill="#3d1520"/>` +
-        `<g transform="translate(860 430)"><rect x="-70" y="-150" width="140" height="150" fill="#2a1020"/>` +
-        `<rect x="-50" y="-120" width="100" height="90" fill="#140812"/>` +
-        [-36, -18, 0, 18, 36].map((x) => `<rect x="${x - 3}" y="-120" width="6" height="90" fill="#b45a4a"/>`).join('') +
-        `<rect x="-80" y="-165" width="160" height="18" fill="#3d1520"/></g>` +
-        `<g transform="translate(1060 440)"><rect x="-20" y="-200" width="40" height="200" fill="#2a1020"/><circle cx="0" cy="-210" r="14" fill="#ff5a4a" opacity=".85"/></g>`;
+        (imgOk.prisao
+          ? sceneImage('prisao')
+          : `<g transform="translate(860 430)"><rect x="-70" y="-150" width="140" height="150" fill="#2a1020"/>` +
+            `<rect x="-50" y="-120" width="100" height="90" fill="#140812"/>` +
+            [-36, -18, 0, 18, 36].map((x) => `<rect x="${x - 3}" y="-120" width="6" height="90" fill="#b45a4a"/>`).join('') +
+            `<rect x="-80" y="-165" width="160" height="18" fill="#3d1520"/></g>` +
+            `<g transform="translate(1060 440)"><rect x="-20" y="-200" width="40" height="200" fill="#2a1020"/><circle cx="0" cy="-210" r="14" fill="#ff5a4a" opacity=".85"/></g>`);
     },
     nave() {
+      const img = imgOk.consertada;
       return sky('nave', '#101a3c', '#5a4a8a') +
         stars(51, 120, 300, '#ffffff') +
         ridge(17, 340, 50, 60, '#2b2a5e') +
         `<rect y="430" width="${W}" height="90" fill="#3b3a6e"/>` +
-        `<rect x="520" y="430" width="480" height="14" fill="#5fd3c6" opacity=".5"/>` +
-        `<rect x="560" y="300" width="10" height="130" fill="#8f86bd"/><rect x="960" y="300" width="10" height="130" fill="#8f86bd"/>` +
-        (shipOk.consertada ? shipImage('consertada', 450, 230, 480, 204) : ship(780, 380, false));
+        (img
+          // plataforma sob a nave: torres atrás, faixa luminosa embaixo
+          ? `<rect x="446" y="300" width="8" height="130" fill="#8f86bd"/><rect x="746" y="300" width="8" height="130" fill="#8f86bd"/>` +
+            `<rect x="430" y="430" width="340" height="14" fill="#5fd3c6" opacity=".55"/>` +
+            sceneImage('consertada')
+          : `<rect x="520" y="430" width="480" height="14" fill="#5fd3c6" opacity=".5"/>` +
+            `<rect x="560" y="300" width="10" height="130" fill="#8f86bd"/><rect x="960" y="300" width="10" height="130" fill="#8f86bd"/>` +
+            ship(780, 380, false));
     },
     decolagem() {
       return sky('decolagem', '#05041a', '#24185a') +
         stars(61, 220, 520, '#ffffff') +
-        `<circle cx="180" cy="520" r="240" fill="#7a4a52"/><circle cx="180" cy="520" r="240" fill="none" stroke="#5fd3c6" stroke-width="6" opacity=".4"/>` +
-        (shipOk.decolando
-          ? shipImage('decolando', 380, 30, 760, 440, 'xMidYMid')
+        (imgOk.planeta
+          ? sceneImage('planeta')
+          : `<circle cx="180" cy="520" r="240" fill="#7a4a52"/><circle cx="180" cy="520" r="240" fill="none" stroke="#5fd3c6" stroke-width="6" opacity=".4"/>`) +
+        (imgOk.decolando
+          ? sceneImage('decolando')
           : `<g transform="translate(700 290) rotate(-20) scale(.9)">` +
             `<path d="M-160 0 L-420 -14 L-420 20 Z" fill="#f2b84b" opacity=".55"/>` +
             `<path d="M-160 4 L-300 4 L-160 12 Z" fill="#fff4d6"/></g>` +
@@ -173,7 +199,8 @@
 
   function sceneSVG(key) {
     const draw = SCENES[key] || SCENES.queda;
-    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${draw()}</svg>`;
+    const align = key === 'decolagem' ? 'xMidYMid' : 'xMidYMax';
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${align} slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${draw()}</svg>`;
   }
 
   /* ---------- retratos dos personagens ---------- */
@@ -237,5 +264,5 @@
     return `<svg viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${body}</svg>`;
   }
 
-  window.SQLPlanetScenes = { sceneSVG, portraitSVG, preloadShips };
+  window.SQLPlanetScenes = { sceneSVG, portraitSVG, preloadImages };
 })();

@@ -777,7 +777,7 @@
     $('start-dialog').showModal();
     $('start-art').innerHTML = S.sceneSVG('queda');
     initialSkin();
-    const shipsReady = S.preloadShips();
+    const shipsReady = S.preloadImages();
     try {
       state.SQL = await window.initSqlJs({ locateFile: (f) => 'vendor/sqljs/' + f });
     } catch (e) {

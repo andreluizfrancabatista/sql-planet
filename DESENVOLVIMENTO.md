@@ -77,12 +77,17 @@ Se um recorte vier com borda branca, pontinhos soltos ou contorno serrilhado, ro
 `python3 tools/limpar-sprites.py public/assets/sprites/personagens/*.png`
 (requer `pip install pillow numpy scipy`). O script sobrescreve os arquivos; os originais ficam no histórico do git.
 
-## Imagens da nave
+## Imagens dos cenários (nave e objetos)
 
-Pasta: `public/assets/sprites/nave/` (veja o LEIA-ME.md da pasta). Arquivos: `nave-caida.png`,
-`nave-consertada.png` e `nave-decolando.png`. Sem o arquivo, o cenário usa o desenho vetorial.
-As posições e os tamanhos ficam em `public/js/scenes.js` (chamadas a `shipImage`); a imagem é encaixada
-na área mantendo a proporção original.
+Imagens opcionais que substituem os desenhos vetoriais:
+
+- `public/assets/sprites/nave/`: `nave-caida.png`, `nave-consertada.png`, `nave-decolando.png`
+  (arquivos `-00`, `-01`, `-02` são variações; para testar uma, copie-a por cima do nome principal).
+- `public/assets/sprites/cenarios/`: `vale-domos-cristais.png`, `dunas-mercado.png`, `cratera-prisao.png`, `planeta-kalyx.png`.
+
+Cada pasta tem um LEIA-ME.md. Posições e tamanhos ficam no objeto `IMAGES` de `public/js/scenes.js`
+(`box: [x, y, largura, altura]`, num cenário de 1200 x 520); a imagem é encaixada mantendo a proporção.
+Os objetos ficam no centro da cena, entre o astronauta e o personagem, a faixa visível em qualquer tela.
 
 ## Modo de teste
 
