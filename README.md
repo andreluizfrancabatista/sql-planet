@@ -135,6 +135,15 @@ ser dono de itens, ganhar e gastar créditos e aparecer nos resultados das consu
 
 ---
 
+## Privacidade
+
+O jogo não tem cadastro e não pede e-mail, senha ou documento. O nome que o aluno digita, o progresso e os comandos
+ficam só no navegador dele. Estatísticas de uso anônimas só são enviadas se o aluno clicar em "Permitir estatísticas",
+e o nome e os comandos SQL nunca são enviados. O jogo não usa cookies, anúncios nem rastreadores de terceiros.
+Os detalhes ficam em Menu > Privacidade, no próprio jogo, onde também é possível baixar ou apagar os dados do navegador.
+
+---
+
 ## Funcionalidades futuras
 
 - **Painel do professor:** criar turmas com um código de acesso, acompanhar em que missão cada aluno está,

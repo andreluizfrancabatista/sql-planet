@@ -89,6 +89,15 @@ Cada pasta tem um LEIA-ME.md. Posições e tamanhos ficam no objeto `IMAGES` de 
 (`box: [x, y, largura, altura]`, num cenário de 1200 x 520); a imagem é encaixada mantendo a proporção.
 Os objetos ficam no centro da cena, entre o astronauta e o personagem, a faixa visível em qualquer tela.
 
+## Privacidade
+
+- `public/js/privacy.js`: escolha do jogador sobre as estatísticas (com data, hora e `VERSAO_AVISO`), exportar e apagar
+  os dados do navegador. Ao mudar o aviso de privacidade, atualize `VERSAO_AVISO`: o jogo pergunta de novo.
+  Quando a política completa for publicada, preencha `URL_POLITICA` para o link aparecer no painel.
+- `public/js/analytics.js`: o Umami só carrega depois de "Permitir estatísticas".
+- `docs/`: rascunhos da política de privacidade e dos termos de uso, e o plano de resposta a incidentes (não vão para o site).
+- `TERCEIROS.md`: componentes de terceiros e licenças.
+
 ## Modo de teste
 
 Acrescente `?missao=N` ao endereço para abrir direto na missão N, com o banco no estado em que estaria
