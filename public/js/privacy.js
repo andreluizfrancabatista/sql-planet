@@ -14,7 +14,7 @@
   // Atualize esta data sempre que o aviso de privacidade mudar de forma relevante.
   const VERSAO_AVISO = '2026-12-12';
   // Endereço da política de privacidade completa, quando for publicada (ex.: 'privacidade.html').
-  const URL_POLITICA = '';
+  const URL_POLITICA = 'privacidade.html';
 
   const CHAVE = 'sqlplanet.privacidade';
   // Tudo o que o jogo guarda no navegador (usado para baixar e apagar os dados).

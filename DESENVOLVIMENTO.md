@@ -93,10 +93,11 @@ Os objetos ficam no centro da cena, entre o astronauta e o personagem, a faixa v
 
 - `public/js/privacy.js`: escolha do jogador sobre as estatísticas (com data, hora e `VERSAO_AVISO`), exportar e apagar
   os dados do navegador. Ao mudar o aviso de privacidade, atualize `VERSAO_AVISO`: o jogo pergunta de novo.
-  Quando a política completa for publicada, preencha `URL_POLITICA` para o link aparecer no painel.
 - `public/js/analytics.js`: o Umami só carrega depois de "Permitir estatísticas".
-- `docs/`: rascunhos da política de privacidade e dos termos de uso, e o plano de resposta a incidentes (não vão para o site).
-- `TERCEIROS.md`: componentes de terceiros e licenças.
+- `public/privacidade.html` e `public/termos.html`: Política de Privacidade e Termos de Uso publicados.
+  Ao mudar a política, atualize a data nela e `VERSAO_AVISO`.
+- `docs/plano-de-resposta-a-incidentes.md` e `docs/manutencao-de-dados.md` (prazo de 12 meses): uso interno, não vão para o site.
+- `LICENSE` (código, MIT), `LICENSE-CONTEUDO.md` (conteúdo, CC BY-NC 4.0) e `TERCEIROS.md` (componentes de terceiros).
 
 ## Modo de teste
 

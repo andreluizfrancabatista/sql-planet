@@ -111,8 +111,12 @@
     <p class="footer-links">
       <button type="button" class="link" data-open="about-dialog">Sobre o projeto</button>
       <button type="button" class="link" data-open="privacy-dialog">Privacidade</button>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
       <a href="https://www.sbgames.org/sbgames2019/files/papers/EducacaoShort/197137.pdf" target="_blank" rel="noopener">Artigo apresentado no SBGames 2019 (PDF)</a>
     </p>
+    <p class="small">Código sob a licença MIT. Conteúdo sob a licença CC BY-NC 4.0.
+      Responsável: André Luiz França Batista (<a href="mailto:andre.iftm@gmail.com">andre.iftm@gmail.com</a>).</p>
   </footer>
 
   <!-- Tela inicial -->
@@ -140,7 +144,11 @@
         </div>
         <button class="btn btn-primary" type="submit">Começar a missão</button>
       </form>
-      <p class="start-about small"><button type="button" class="link" data-open="about-dialog">Sobre o projeto e o artigo</button></p>
+      <p class="start-about small">
+        <button type="button" class="link" data-open="about-dialog">Sobre o projeto e o artigo</button>
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="termos.html">Termos de Uso</a>
+      </p>
       <p id="loading" class="dim">Ligando os sistemas da nave...</p>
       <section id="consent-box" class="consent-box" hidden aria-labelledby="consent-title">
         <h2 id="consent-title" class="consent-title">Estatísticas de uso</h2>
@@ -208,7 +216,8 @@
       (Umami, instalado em stats.andrebatista.dev.br): a página visitada, o site de onde você veio, o navegador,
       o sistema, o tipo de aparelho, o idioma e o país aproximado, além de eventos do jogo (início, missão concluída,
       tempo e número de comandos ao terminar, troca de skin e recomeço). O seu nome e os comandos SQL nunca são enviados.
-      Essas estatísticas não identificam você e não são usadas para publicidade nem para treinar inteligência artificial.</p>
+      Essas estatísticas não identificam você, ficam guardadas por até 12 meses e não são usadas para publicidade nem para
+      treinar inteligência artificial.</p>
     <div class="row">
       <button type="button" class="btn btn-small" data-consent="sim">Permitir estatísticas</button>
       <button type="button" class="btn btn-small" data-consent="nao">Não permitir</button>
@@ -216,11 +225,11 @@
 
     <h3>Registros do servidor</h3>
     <p>Como em qualquer site, o servidor que entrega o jogo registra dados técnicos de cada acesso (endereço IP,
-      data e hora, página pedida e navegador), usados para manter o site funcionando e seguro.</p>
+      data e hora, página pedida e navegador), usados para manter o site funcionando e seguro e guardados por até 12 meses.</p>
 
     <h3>Quem recebe dados</h3>
     <ul>
-      <li>Hostinger: empresa de hospedagem do servidor (VPS) onde ficam o jogo e as estatísticas.</li>
+      <li>Hostinger: empresa de hospedagem do servidor (VPS), em São Paulo, onde ficam o jogo e as estatísticas.</li>
     </ul>
     <p>O jogo não usa redes de anúncios, Google Analytics, Facebook ou outros rastreadores de terceiros.
       As fontes e as bibliotecas são servidas pelo próprio site.</p>
@@ -230,7 +239,11 @@
       <button type="button" class="btn btn-small" id="btn-privacy-export">Baixar meus dados</button>
       <button type="button" class="btn btn-small btn-danger" id="btn-privacy-delete">Apagar meus dados deste navegador</button>
     </div>
-    <p class="small dim" id="privacy-policy-link" hidden><a href="#" target="_blank" rel="noopener">Política de privacidade completa</a></p>
+    <h3>Responsável e contato</h3>
+    <p>André Luiz França Batista. Para pedir informações, correção ou eliminação de dados, ou para qualquer assunto de
+      privacidade: <a href="mailto:andre.iftm@gmail.com">andre.iftm@gmail.com</a>.</p>
+    <p class="small" id="privacy-policy-link" hidden><a href="#" target="_blank" rel="noopener">Política de Privacidade completa</a>
+      e <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a></p>
     <p class="small dim">Versão deste aviso: <span id="privacy-version"></span>.</p>
     <div class="row"><button class="btn btn-ghost" type="button" data-close>Fechar</button></div>
   </dialog>

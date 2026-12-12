@@ -1,6 +1,6 @@
 # Plano de resposta a incidentes de segurança - SQL Planet
 
-> Documento interno. Revise com um advogado. Prazos e regras: LGPD (art. 48) e Resolução CD/ANPD nº 15/2024.
+> Documento interno. Prazos e regras: LGPD (art. 48) e Resolução CD/ANPD nº 15/2024.
 
 ## 1. Onde existem dados pessoais (ou possivelmente pessoais)
 
@@ -14,10 +14,10 @@
 
 ## 2. Prevenção (fazer antes do lançamento)
 
-- Trocar a senha padrão do Umami (o usuário inicial é `admin` / `umami`) e usar uma senha forte.
-- Ativar a autenticação em dois fatores na Hostinger e no GitHub.
+- Senha padrão do Umami trocada (feito em dez/2026).
+- Autenticação em dois fatores na Hostinger e no GitHub (feito em dez/2026).
 - Acesso SSH só por chave; manter o sistema e as imagens Docker atualizados.
-- Definir o tempo de guarda dos logs do Nginx e das estatísticas, e apagar o que passar desse prazo.
+- Guarda máxima de 12 meses para estatísticas e logs (veja `docs/manutencao-de-dados.md`).
 
 ## 3. O que fazer se acontecer um incidente
 
@@ -31,12 +31,11 @@
    - às pessoas afetadas, no mesmo prazo, em linguagem simples. Como o jogo não tem e-mail dos jogadores, a
      comunicação será feita por aviso no próprio site;
    - a comunicação à ANPD pode ser complementada em até 20 dias úteis.
-   - [PREENCHER com o advogado: confirmar se o responsável se enquadra como agente de tratamento de pequeno
-     porte (Resolução CD/ANPD nº 2/2022), o que pode mudar prazos.]
+   - Usamos sempre o prazo de 3 dias úteis, mesmo que alguma regra para agentes de pequeno porte permita mais tempo.
 5. **Corrigir e revisar:** resolver a causa, restaurar o serviço e atualizar este plano.
 
 ## 4. Contatos
 
-- Responsável: [PREENCHER]
-- E-mail de privacidade: [PREENCHER]
+- Responsável: André Luiz França Batista
+- E-mail de privacidade: andre.iftm@gmail.com
 - Suporte da Hostinger: pelo painel da conta

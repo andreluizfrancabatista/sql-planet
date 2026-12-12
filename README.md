@@ -141,6 +141,8 @@ O jogo não tem cadastro e não pede e-mail, senha ou documento. O nome que o al
 ficam só no navegador dele. Estatísticas de uso anônimas só são enviadas se o aluno clicar em "Permitir estatísticas",
 e o nome e os comandos SQL nunca são enviados. O jogo não usa cookies, anúncios nem rastreadores de terceiros.
 Os detalhes ficam em Menu > Privacidade, no próprio jogo, onde também é possível baixar ou apagar os dados do navegador.
+Veja também a [Política de Privacidade](https://andrebatista.dev.br/sql-planet/privacidade.html) e os
+[Termos de Uso](https://andrebatista.dev.br/sql-planet/termos.html).
 
 ---
 
@@ -208,3 +210,11 @@ https://www.sbgames.org/sbgames2019/files/papers/EducacaoShort/197137.pdf.
 inteligência artificial (ChatGPT) e editadas para o jogo. O céu, as montanhas e o chão são desenhos vetoriais feitos em código.
 O banco de dados do jogo usa o [sql.js](https://github.com/sql-js/sql.js) (SQLite para navegadores).
 Fontes: Chakra Petch, Atkinson Hyperlegible e JetBrains Mono (SIL Open Font License).</sub>
+
+## Licença
+
+O código do SQL Planet está sob a licença [MIT](LICENSE). O conteúdo (história, missões, textos e imagens) está sob a
+licença [Creative Commons Atribuição-NãoComercial 4.0 (CC BY-NC 4.0)](LICENSE-CONTEUDO.md): você pode usar e adaptar
+em aulas e materiais didáticos, dando o crédito ("SQL Planet, de André Luiz França Batista") e sem fins comerciais.
+
+Contato: andre.iftm@gmail.com

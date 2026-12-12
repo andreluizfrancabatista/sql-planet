@@ -297,6 +297,17 @@ a.btn-primary, a.btn-primary:hover { color: #241a05; }
 .privacy ul { margin: 0; padding-left: 1.2em; }
 .privacy .status { font-weight: 700; color: var(--crystal); }
 
+/* ---------- páginas de texto (privacidade, termos) ---------- */
+.doc { max-width: 760px; margin: 0 auto; padding: 32px 24px 64px; }
+.doc h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 4px; }
+.doc h2 { font-size: 1.2rem; margin: 32px 0 8px; color: var(--sulfur); }
+.doc p, .doc li { max-width: 68ch; }
+.doc ul { padding-left: 1.2em; }
+.doc-back { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.doc .table-wrap { max-height: none; }
+table.grid.doc-table td, table.grid.doc-table th { white-space: normal; font-family: var(--f-body); vertical-align: top; }
+.start-about { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+
 /* ---------- responsivo ---------- */
 @media (max-width: 1100px) {
   .layout { grid-template-columns: 1fr; grid-template-areas: "stage" "console" "sidebar"; }
