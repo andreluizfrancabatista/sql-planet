@@ -551,5 +551,5 @@ window.SQLPlanetContent['pt-BR'].ending = {
   text: 'A Andorinha rasga a atmosfera de Kalyx. Mira desvia dos asteroides como quem dança, ' +
     'e em poucos minutos o planeta vermelho e prateado vira um ponto no retrovisor. ' +
     'Você está voltando para casa, {{nome}}, e leva na bagagem algo que nenhuma tempestade de areia vai espalhar: ' +
-    'você aprendeu SQL.'
+    'as 41 missões de SQL que você cumpriu.'
 };

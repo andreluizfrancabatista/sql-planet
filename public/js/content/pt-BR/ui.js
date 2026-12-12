@@ -15,8 +15,8 @@ window.SQLPlanetContent['pt-BR'].ui = {
 
   startIntro: 'A sua nave caiu num planeta distante. Para voltar para casa, você vai precisar ' +
     'conversar com os habitantes, negociar, investigar e resgatar alguém... tudo por meio de comandos SQL ' +
-    'no banco de dados do planeta. Em cerca de uma a duas horas você vai aprender SELECT, INSERT, UPDATE, ' +
-    'DELETE, funções de agregação, agrupamentos e junções.',
+    'no banco de dados do planeta. Ao longo das 41 missões (em geral, de uma a duas horas), você vai praticar ' +
+    'SELECT, INSERT, UPDATE, DELETE, funções de agregação, agrupamentos e junções.',
   nameLabel: 'Como você se chama?',
   namePlaceholder: 'Seu nome (até 20 letras)',
   nameHelp: 'Seu nome será cadastrado no banco do planeta durante o jogo.',
