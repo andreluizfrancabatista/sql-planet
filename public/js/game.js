@@ -483,7 +483,7 @@
     state.histPos = 0;
     save();
     renderMission();
-    emit('game_start', { player: name });
+    emit('game_start', {}); // o nome do jogador fica só no navegador
     emit('mission_start', { mission: C.missions[0].id, index: 0 });
   }
 
