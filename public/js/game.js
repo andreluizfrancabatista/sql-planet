@@ -616,6 +616,7 @@
       if (action === 'reference') { renderNotebook(); $('reference-dialog').showModal(); }
       if (action === 'skin') openSkinPicker();
       if (action === 'about') $('about-dialog').showModal();
+      if (action === 'privacy') { renderPrivacy(); $('privacy-dialog').showModal(); }
     });
     $('btn-restart-no').addEventListener('click', () => $('restart-dialog').close());
     $('btn-restart-yes').addEventListener('click', () => { $('restart-dialog').close(); restart(); });
@@ -692,7 +693,45 @@
     box.hidden = !(P && window.SQLPlanetAnalyticsConfig && window.SQLPlanetAnalyticsConfig.websiteId) || !!P.ler();
   }
 
-  function renderPrivacy() { /* painel de privacidade: próxima correção */ }
+  function renderPrivacy() {
+    if (!P) return;
+    const r = P.ler();
+    $('privacy-status').textContent = !r ? 'você ainda não escolheu (nada é enviado)'
+      : r.estatisticas === 'permitidas'
+        ? `permitidas em ${new Date(r.data).toLocaleString('pt-BR')}`
+        : `não permitidas (escolha feita em ${new Date(r.data).toLocaleString('pt-BR')})`;
+    $('privacy-version').textContent = P.VERSAO_AVISO;
+    const link = $('privacy-policy-link');
+    if (P.URL_POLITICA) {
+      link.querySelector('a').href = P.URL_POLITICA;
+      link.hidden = false;
+    }
+  }
+
+  function exportPrivacyData() {
+    const blob = new Blob([JSON.stringify(P.exportar(), null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'sql-planet-meus-dados.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  function deletePrivacyData() {
+    state.active = false; // impede que o jogo grave de novo ao sair da página
+    P.apagarTudo();
+    location.href = location.pathname;
+  }
+
+  function bindPrivacy() {
+    $('btn-privacy-export').addEventListener('click', exportPrivacyData);
+    $('btn-privacy-delete').addEventListener('click', () => $('delete-dialog').showModal());
+    $('btn-delete-yes').addEventListener('click', deletePrivacyData);
+    $('privacy-dialog').addEventListener('close', renderConsentBox);
+    document.querySelectorAll('[data-open="privacy-dialog"]').forEach((b) => b.addEventListener('click', renderPrivacy));
+    renderPrivacy();
+  }
 
   function bindConsent() {
     document.querySelectorAll('[data-consent]').forEach((b) => b.addEventListener('click', () => {
@@ -800,6 +839,7 @@
   async function init() {
     bind();
     bindConsent();
+    bindPrivacy();
     renderSchema();
     $('start-dialog').showModal();
     $('start-art').innerHTML = S.sceneSVG('queda');
