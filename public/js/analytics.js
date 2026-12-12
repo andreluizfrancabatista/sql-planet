@@ -4,6 +4,7 @@
  * Além das visitas (contadas automaticamente pelo script do Umami), registra
  * eventos do jogo a partir do CustomEvent 'sqlplanet' emitido pelo game.js.
  * Não envia o nome do jogador nem os comandos SQL digitados.
+ * Só funciona depois que a pessoa escolhe "Permitir" (veja privacy.js).
  *
  * Eventos no painel do Umami (aba "Events"):
  *   jogo-iniciado                      novo jogo começou
@@ -17,27 +18,41 @@
 
   const cfg = window.SQLPlanetAnalyticsConfig || {};
   if (!cfg.websiteId) return;
+  const privacy = window.SQLPlanetPrivacy;
+  const permitido = () => !!(privacy && privacy.estatisticasPermitidas());
 
-  const s = document.createElement('script');
-  s.defer = true;
-  s.src = cfg.scriptUrl;
-  s.setAttribute('data-website-id', cfg.websiteId);
-  if (cfg.domains) s.setAttribute('data-domains', cfg.domains);
-  document.head.appendChild(s);
-
+  // O script do Umami só é carregado depois que a pessoa permite as estatísticas.
+  let s = null;
   const pending = [];
+  function carregarUmami() {
+    if (s || !permitido()) return;
+    s = document.createElement('script');
+    s.defer = true;
+    s.src = cfg.scriptUrl;
+    s.setAttribute('data-website-id', cfg.websiteId);
+    if (cfg.domains) s.setAttribute('data-domains', cfg.domains);
+    s.addEventListener('load', () => {
+      while (pending.length) {
+        const [name, data] = pending.shift();
+        track(name, data);
+      }
+    });
+    document.head.appendChild(s);
+  }
+
   function track(name, data) {
+    if (!permitido()) return; // sem permissão, nada é enviado nem guardado para depois
     if (window.umami && typeof window.umami.track === 'function') {
       try { window.umami.track(name, data); } catch (e) { /* ignora */ }
     } else if (pending.length < 50) {
       pending.push([name, data]);
     }
   }
-  s.addEventListener('load', () => {
-    while (pending.length) {
-      const [name, data] = pending.shift();
-      track(name, data);
-    }
+
+  carregarUmami();
+  window.addEventListener('sqlplanet-privacidade', () => {
+    if (permitido()) carregarUmami();
+    else pending.length = 0;
   });
 
   const content = window.SQLPlanetContent && window.SQLPlanetContent['pt-BR'];

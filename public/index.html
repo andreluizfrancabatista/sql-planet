@@ -140,6 +140,17 @@
       </form>
       <p class="start-about small"><button type="button" class="link" data-open="about-dialog">Sobre o projeto e o artigo</button></p>
       <p id="loading" class="dim">Ligando os sistemas da nave...</p>
+      <section id="consent-box" class="consent-box" hidden aria-labelledby="consent-title">
+        <h2 id="consent-title" class="consent-title">Estatísticas de uso</h2>
+        <p class="small">Podemos registrar estatísticas anônimas para melhorar o jogo, como em quais missões os jogadores
+          param. O seu nome e os comandos que você digita nunca são enviados. Você pode mudar de ideia a qualquer momento
+          em Menu &gt; Privacidade. Se você tem menos de 12 anos, peça a um responsável antes de permitir.</p>
+        <div class="row">
+          <button type="button" class="btn btn-small" data-consent="sim">Permitir estatísticas</button>
+          <button type="button" class="btn btn-small" data-consent="nao">Não permitir</button>
+          <button type="button" class="link small" data-open="privacy-dialog">Saiba mais</button>
+        </div>
+      </section>
     </div>
   </dialog>
 
@@ -209,6 +220,7 @@
   <script src="js/content/pt-BR/missions.js"></script>
   <script src="js/engine.js"></script>
   <script src="js/scenes.js"></script>
+  <script src="js/privacy.js"></script>
   <script src="js/analytics-config.js"></script>
   <script src="js/analytics.js"></script>
   <script src="js/game.js"></script>

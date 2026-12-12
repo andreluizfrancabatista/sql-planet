@@ -28,6 +28,7 @@
     playerName: '',
     playMs: 0,
     sessionStart: Date.now(),
+    active: false,          // há um jogo em andamento (não grava nada enquanto está na tela inicial)
     attempts: 0,
     missionFails: 0,
     completed: false,       // missão atual já cumprida (aguardando "Continuar")
@@ -467,6 +468,7 @@
   }
 
   function newGame(name) {
+    state.active = true;
     if (state.db) state.db.close();
     state.db = E.createDatabase(state.SQL, C.seed);
     state.index = 0;
@@ -486,6 +488,7 @@
   }
 
   function resumeGame(data) {
+    state.active = true;
     if (state.db) state.db.close();
     state.db = E.createDatabase(state.SQL, null, E.base64ToBytes(data.db));
     state.index = Math.min(data.index || 0, C.missions.length - 1);
@@ -510,6 +513,7 @@
     const dlg = $('start-dialog');
     $('start-art').innerHTML = S.sceneSVG('queda');
     $('start-intro').textContent = UI.startIntro;
+    renderConsentBox();
     const saved = loadSave();
     $('loading').hidden = true;
     if (saved) {
@@ -550,6 +554,7 @@
 
   function restart() {
     if (state.test) { location.href = location.pathname; return; }
+    state.active = false;
     clearSave();
     if (state.sandboxDb) toggleSandbox(false);
     emit('restart', {});
@@ -642,7 +647,7 @@
     }));
 
     // guarda o tempo de jogo ao sair
-    window.addEventListener('pagehide', () => { if (state.db) save(); });
+    window.addEventListener('pagehide', () => { if (state.db && state.active) save(); });
   }
 
   /* ---------- modo de teste ---------- */
@@ -674,6 +679,27 @@
       state.completed = false;
       renderMission();
     }
+  }
+
+  /* ---------- privacidade (estatísticas) ---------- */
+
+  const P = window.SQLPlanetPrivacy;
+
+  function renderConsentBox() {
+    const box = $('consent-box');
+    if (!box) return;
+    // pergunta só enquanto não houver escolha para a versão atual do aviso
+    box.hidden = !(P && window.SQLPlanetAnalyticsConfig && window.SQLPlanetAnalyticsConfig.websiteId) || !!P.ler();
+  }
+
+  function renderPrivacy() { /* painel de privacidade: próxima correção */ }
+
+  function bindConsent() {
+    document.querySelectorAll('[data-consent]').forEach((b) => b.addEventListener('click', () => {
+      P.escolher(b.getAttribute('data-consent') === 'sim');
+      renderConsentBox();
+      renderPrivacy();
+    }));
   }
 
   /* ---------- skins do astronauta ---------- */
@@ -773,6 +799,7 @@
 
   async function init() {
     bind();
+    bindConsent();
     renderSchema();
     $('start-dialog').showModal();
     $('start-art').innerHTML = S.sceneSVG('queda');
